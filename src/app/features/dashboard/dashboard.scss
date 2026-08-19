@@ -1,0 +1,40 @@
+.dashboard {
+  min-height: 100vh;
+
+  background: #080808;
+  color: #fff;
+
+  padding: 8rem 6rem;
+}
+
+.hero {
+  max-width: 900px;
+
+  .eyebrow {
+    display: block;
+
+    margin-bottom: 2rem;
+
+    color: #777;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.3rem;
+  }
+
+  h1 {
+    margin: 0;
+
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+
+  p {
+    margin-top: 2rem;
+
+    color: #888;
+
+    font-size: 1.1rem;
+  }
+}
