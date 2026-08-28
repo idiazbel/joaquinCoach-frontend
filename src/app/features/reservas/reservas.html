@@ -1,0 +1,50 @@
+<main class="reservas">
+
+  <section class="reservas-container">
+
+    <span class="eyebrow">
+      JOAQUINCOACH
+    </span>
+
+    <h1>
+      Reserva tu sesión.
+    </h1>
+
+    <p class="fecha">
+      {{ fechaSeleccionada }}
+    </p>
+
+    <div class="horarios">
+
+      @for (hora of disponibilidad; track hora.horaInicio) {
+
+      <div class="horario">
+
+        <div>
+            <span class="hora">
+              {{ hora.horaInicio.substring(0, 5) }}
+              -
+              {{ hora.horaFin.substring(0, 5) }}
+            </span>
+
+          <span class="plazas">
+              {{ hora.plazasDisponibles }} plazas disponibles
+            </span>
+        </div>
+
+        <button
+          type="button"
+          [disabled]="hora.plazasDisponibles === 0"
+        >
+          RESERVAR
+        </button>
+
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>

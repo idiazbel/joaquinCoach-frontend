@@ -1,0 +1,101 @@
+.reservas {
+  min-height: 100vh;
+
+  background: #080808;
+  color: #fff;
+
+  padding: 6rem 2rem;
+}
+
+.reservas-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 2rem;
+
+  color: #777;
+
+  font-size: 0.75rem;
+  letter-spacing: 0.3rem;
+}
+
+h1 {
+  margin: 0;
+
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+
+.fecha {
+  margin-top: 2rem;
+
+  color: #888;
+
+  font-size: 1rem;
+}
+
+.horarios {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 4rem;
+
+  border-top: 1px solid #2b2b2b;
+}
+
+.horario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.5rem 0;
+
+  border-bottom: 1px solid #2b2b2b;
+}
+
+.hora {
+  display: block;
+
+  font-size: 1.2rem;
+}
+
+.plazas {
+  display: block;
+
+  margin-top: 0.4rem;
+
+  color: #777;
+
+  font-size: 0.8rem;
+}
+
+button {
+  padding: 0.9rem 1.4rem;
+
+  border: none;
+
+  background: #fff;
+  color: #000;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+
+  cursor: pointer;
+
+  &:hover {
+    background: #ddd;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}

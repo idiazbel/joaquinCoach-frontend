@@ -1,0 +1,72 @@
+<div class="registro-container">
+  <div class="registro-card">
+
+    <h1>CREAR CUENTA</h1>
+    <p class="subtitle">Regístrate en JoaquinCoach</p>
+
+    <form (ngSubmit)="registrar()">
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="registro.nombre"
+          placeholder="Tu nombre"
+          autocomplete="given-name"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="apellidos">Apellidos</label>
+        <input
+          id="apellidos"
+          type="text"
+          name="apellidos"
+          [(ngModel)]="registro.apellidos"
+          placeholder="Tus apellidos"
+          autocomplete="family-name"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="registro.email"
+          placeholder="correo@ejemplo.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="registro.password"
+          placeholder="Contraseña"
+          autocomplete="new-password"
+        />
+      </div>
+
+      @if (error) {
+      <p class="error">{{ error }}</p>
+      }
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'CREANDO CUENTA...' : 'CREAR CUENTA' }}
+      </button>
+
+    </form>
+
+    <button class="volver" type="button" (click)="volverAlLogin()">
+      YA TENGO UNA CUENTA
+    </button>
+
+  </div>
+</div>
