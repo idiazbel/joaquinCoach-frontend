@@ -13,10 +13,17 @@
   margin: 0 auto;
 }
 
+.mensaje-reserva {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #2b2b2b;
+  font-size: 0.9rem;
+}
+
 .eyebrow {
   display: block;
 
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 
   color: #777;
 
@@ -33,21 +40,151 @@ h1 {
   font-weight: 500;
 }
 
-.fecha {
-  margin-top: 2rem;
+/* CALENDARIO */
 
-  color: #888;
+.calendario {
+  margin-top: 5rem;
 
-  font-size: 1rem;
+  border-top: 1px solid #2b2b2b;
+  border-bottom: 1px solid #2b2b2b;
+
+  padding: 2rem 0 2.5rem;
 }
 
-.horarios {
+.calendario-header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
 
+  margin-bottom: 2.5rem;
+}
+
+.calendario-header h2 {
+  margin: 0;
+
+  font-size: 1.5rem;
+  font-weight: 500;
+
+  text-transform: capitalize;
+}
+
+.mes-button {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #333;
+
+  background: transparent;
+  color: #fff;
+
+  font-size: 1.8rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mes-button:hover {
+  background: #1a1a1a;
+  border-color: #555;
+}
+
+.dias-semana,
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.dias-semana {
+  margin-bottom: 0.75rem;
+}
+
+.dias-semana span {
+  text-align: center;
+
+  color: #666;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15rem;
+}
+
+.dias {
+  row-gap: 0.5rem;
+}
+
+.dia {
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+  color: #fff;
+
+  font-size: 0.95rem;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dia:hover:not(:disabled) {
+  border-color: #555;
+  background: #151515;
+}
+
+.dia.seleccionado {
+  background: #fff;
+  color: #000;
+
+  border-color: #fff;
+}
+
+.dia.no-disponible {
+  color: #333;
+
+  cursor: not-allowed;
+}
+
+.dia.vacio {
+  cursor: default;
+}
+
+/* HORARIOS */
+
+.horarios {
   margin-top: 4rem;
 
   border-top: 1px solid #2b2b2b;
+}
+
+.horarios-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.5rem 0;
+}
+
+.horarios-header .eyebrow {
+  margin: 0;
+}
+
+.fecha {
+  color: #777;
+
+  font-size: 0.8rem;
 }
 
 .horario {
@@ -57,7 +194,7 @@ h1 {
 
   padding: 1.5rem 0;
 
-  border-bottom: 1px solid #2b2b2b;
+  border-top: 1px solid #2b2b2b;
 }
 
 .hora {
@@ -76,7 +213,7 @@ h1 {
   font-size: 0.8rem;
 }
 
-button {
+.horario button {
   padding: 0.9rem 1.4rem;
 
   border: none;
@@ -90,12 +227,56 @@ button {
 
   cursor: pointer;
 
-  &:hover {
-    background: #ddd;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.horario button:hover:not(:disabled) {
+  background: #ddd;
+}
+
+.horario button:disabled {
+  opacity: 0.3;
+
+  cursor: not-allowed;
+}
+
+.sin-disponibilidad {
+  padding: 2rem 0;
+
+  color: #666;
+
+  font-size: 0.9rem;
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+
+  .reservas {
+    padding: 4rem 1rem;
   }
 
-  &:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
+  .calendario {
+    margin-top: 3rem;
   }
+
+  .dias-semana,
+  .dias {
+    gap: 0.25rem;
+  }
+
+  .dia {
+    font-size: 0.85rem;
+  }
+
+  .horario {
+    gap: 1rem;
+  }
+
+  .horario button {
+    padding: 0.75rem 1rem;
+  }
+
 }

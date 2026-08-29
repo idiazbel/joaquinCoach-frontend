@@ -10,40 +10,169 @@
       Reserva tu sesión.
     </h1>
 
-    <p class="fecha">
-      {{ fechaSeleccionada }}
-    </p>
+    <!-- CALENDARIO -->
 
-    <div class="horarios">
+    <section class="calendario">
+
+      <div class="calendario-header">
+
+        <button
+          type="button"
+          class="mes-button"
+          (click)="mesAnterior()"
+        >
+          ‹
+        </button>
+
+        <h2>
+          {{ obtenerNombreMes() }}
+        </h2>
+
+        <button
+          type="button"
+          class="mes-button"
+          (click)="mesSiguiente()"
+        >
+          ›
+        </button>
+
+      </div>
+
+      <div class="dias-semana">
+        <span>L</span>
+        <span>M</span>
+        <span>X</span>
+        <span>J</span>
+        <span>V</span>
+        <span>S</span>
+        <span>D</span>
+      </div>
+
+      <div class="dias">
+
+        @for (dia of diasCalendario; track $index) {
+
+        @if (dia === null) {
+
+        <div class="dia vacio"></div>
+
+        } @else {
+
+        <button
+          type="button"
+          class="dia"
+          [class.seleccionado]="esDiaSeleccionado(dia)"
+          [class.no-disponible]="esDiaBloqueado(dia)"
+          [disabled]="esDiaBloqueado(dia)"
+          (click)="seleccionarDia(dia)"
+        >
+          {{ dia }}
+        </button>
+
+        }
+
+        }
+
+      </div>
+
+    </section>
+
+
+    <!-- MENSAJE DE RESERVA -->
+
+    @if (mensajeReserva) {
+
+    <div class="mensaje-reserva">
+      {{ mensajeReserva }}
+    </div>
+
+    }
+
+
+    <!-- HORARIOS -->
+
+    <section class="horarios">
+
+      <div class="horarios-header">
+
+        <span class="eyebrow">
+          HORARIOS DISPONIBLES
+        </span>
+
+        <span class="fecha">
+          {{ fechaSeleccionada }}
+        </span>
+
+      </div>
+
+
+      @if (disponibilidad.length === 0) {
+
+      <p class="sin-disponibilidad">
+        No hay horarios disponibles para este día.
+      </p>
+
+      } @else {
 
       @for (hora of disponibilidad; track hora.horaInicio) {
 
       <div class="horario">
 
         <div>
-            <span class="hora">
-              {{ hora.horaInicio.substring(0, 5) }}
-              -
-              {{ hora.horaFin.substring(0, 5) }}
-            </span>
+
+              <span class="hora">
+                {{ hora.horaInicio.substring(0, 5) }}
+                -
+                {{ hora.horaFin.substring(0, 5) }}
+              </span>
 
           <span class="plazas">
-              {{ hora.plazasDisponibles }} plazas disponibles
-            </span>
+
+                @if (hora.plazasDisponibles === 0) {
+
+                  Sin plazas disponibles
+
+                } @else {
+
+                  {{ hora.plazasDisponibles }}
+                  plazas disponibles
+
+                }
+
+              </span>
+
         </div>
+
 
         <button
           type="button"
-          [disabled]="hora.plazasDisponibles === 0"
+          [disabled]="
+                hora.plazasDisponibles === 0 ||
+                (horaReservando !== null &&
+                 horaReservando !== hora.horaInicio)
+              "
+          (click)="reservar(hora.horaInicio)"
         >
+
+          @if (esHoraReservando(hora.horaInicio)) {
+
+          RESERVANDO...
+
+          } @else {
+
           RESERVAR
+
+          }
+
         </button>
 
       </div>
 
       }
 
-    </div>
+      }
+
+    </section>
 
   </section>
 
