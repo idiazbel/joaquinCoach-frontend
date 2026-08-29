@@ -1,0 +1,132 @@
+<main class="mis-reservas">
+
+  <header class="pagina-header">
+
+    <a
+      routerLink="/dashboard"
+      class="icon-button"
+      aria-label="Volver al inicio"
+      title="Inicio"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5.5 9.5V21h13V9.5" />
+        <path d="M9.5 21v-6h5v6" />
+      </svg>
+    </a>
+
+  </header>
+
+  <section class="contenido">
+
+    <div class="titulo">
+
+  <span class="eyebrow">
+    JOAQUINCOACH
+  </span>
+
+      <h1>
+        Mis reservas.
+      </h1>
+
+      <p>
+        Gestiona tus próximas sesiones.
+      </p>
+
+    </div>
+
+
+    @if (mensaje()) {
+
+    <div class="mensaje">
+      {{ mensaje() }}
+    </div>
+
+    }
+
+
+    @if (reservas().length === 0) {
+
+    <section class="sin-reservas">
+
+      <p>
+        No tienes ninguna reserva activa.
+      </p>
+
+      <a
+        routerLink="/reservas"
+        class="reservar-button"
+      >
+        RESERVAR SESIÓN
+      </a>
+
+    </section>
+
+    } @else {
+
+    <section class="lista-reservas">
+
+      @for (reserva of reservas(); track reserva.id) {
+
+      <article class="reserva">
+
+        <div class="reserva-info">
+
+          <span class="fecha">
+            {{ formatearFecha(reserva.fecha) }}
+          </span>
+
+          <span class="hora">
+            {{ reserva.horaInicio.substring(0, 5) }}
+            —
+            {{ reserva.horaFin.substring(0, 5) }}
+          </span>
+
+          <span class="estado">
+            RESERVADA
+          </span>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="cancelar-button"
+          [disabled]="reservaCancelando() !== null"
+          (click)="cancelarReserva(reserva)"
+        >
+
+          @if (esCancelando(reserva.id)) {
+
+          CANCELANDO...
+
+          } @else {
+
+          CANCELAR
+
+          }
+
+        </button>
+
+      </article>
+
+      }
+
+    </section>
+
+
+    <a
+      routerLink="/reservas"
+      class="reservar-button nueva-reserva"
+    >
+      RESERVAR NUEVA SESIÓN
+    </a>
+
+    }
+
+  </section>
+
+</main>

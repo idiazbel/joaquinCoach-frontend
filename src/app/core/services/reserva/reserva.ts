@@ -25,4 +25,11 @@ export class ReservaService {
       horaInicio,
     });
   }
+  listarMisReservas(): Observable<ReservaResponse[]> {
+    return this.http.get<ReservaResponse[]>(`${this.apiUrl}/mis-reservas`);
+  }
+
+  cancelarReserva(reservaId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${reservaId}`);
+  }
 }

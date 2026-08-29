@@ -1,0 +1,117 @@
+<main class="perfil">
+
+  <header class="perfil-header">
+
+    <span class="eyebrow">
+      JOAQUINCOACH
+    </span>
+
+  </header>
+
+
+  <section class="perfil-content">
+
+    <div class="perfil-intro">
+
+      <span class="eyebrow">
+        MI PERFIL
+      </span>
+
+      <h1>
+        Tus datos.
+      </h1>
+
+      <p>
+        Información de tu cuenta en JoaquinCoach.
+      </p>
+
+    </div>
+
+
+    @if (cargando) {
+
+    <p class="estado">
+      CARGANDO...
+    </p>
+
+    } @else if (error) {
+
+    <p class="error">
+      {{ error }}
+    </p>
+
+    } @else if (usuario) {
+
+    <section class="datos">
+
+      <div class="dato">
+
+          <span class="dato-label">
+            NOMBRE
+          </span>
+
+        <span class="dato-valor">
+            {{ usuario.nombre }}
+          </span>
+
+      </div>
+
+
+      <div class="dato">
+
+          <span class="dato-label">
+            APELLIDOS
+          </span>
+
+        <span class="dato-valor">
+            {{ usuario.apellidos }}
+          </span>
+
+      </div>
+
+
+      <div class="dato">
+
+          <span class="dato-label">
+            EMAIL
+          </span>
+
+        <span class="dato-valor">
+            {{ usuario.email }}
+          </span>
+
+      </div>
+
+
+      <div class="dato">
+
+          <span class="dato-label">
+            TIPO DE CUENTA
+          </span>
+
+        <span class="dato-valor">
+            {{ usuario.rol }}
+          </span>
+
+      </div>
+
+
+      <div class="dato">
+
+          <span class="dato-label">
+            MIEMBRO DESDE
+          </span>
+
+        <span class="dato-valor">
+            {{ usuario.fechaCreacion | date:'dd/MM/yyyy' }}
+          </span>
+
+      </div>
+
+    </section>
+
+    }
+
+  </section>
+
+</main>

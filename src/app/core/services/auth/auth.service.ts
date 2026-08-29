@@ -7,6 +7,7 @@ import { LoginRequest } from '../../models/login-request.model';
 import { LoginResponse } from '../../models/login-response.model';
 import { RegistroRequest } from '../../models/registro-request.model';
 import { TokenService } from '../token/token.service';
+import { UsuarioResponse } from '../../models/usuario-response.model';
 
 @Injectable({
   providedIn: 'root',
@@ -35,5 +36,9 @@ export class AuthService {
 
   estaAutenticado(): boolean {
     return this.tokenService.existeToken();
+  }
+
+  obtenerMiPerfil(): Observable<UsuarioResponse> {
+    return this.http.get<UsuarioResponse>(`${environment.apiUrl}/usuarios/me`);
   }
 }

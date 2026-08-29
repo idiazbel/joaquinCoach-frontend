@@ -3,10 +3,10 @@
   <section class="reservas-container">
 
     <span class="eyebrow">
-      JOAQUINCOACH
-    </span>
+  JOAQUINCOACH
+</span>
 
-    <h1>
+    <h1>cle
       Reserva tu sesión.
     </h1>
 
@@ -80,10 +80,10 @@
 
     <!-- MENSAJE DE RESERVA -->
 
-    @if (mensajeReserva) {
+    @if (mensajeReserva()) {
 
     <div class="mensaje-reserva">
-      {{ mensajeReserva }}
+      {{ mensajeReserva() }}
     </div>
 
     }
@@ -95,18 +95,18 @@
 
       <div class="horarios-header">
 
-        <span class="eyebrow">
-          HORARIOS DISPONIBLES
-        </span>
+    <span class="eyebrow">
+      HORARIOS DISPONIBLES
+    </span>
 
         <span class="fecha">
-          {{ fechaSeleccionada }}
-        </span>
+      {{ fechaSeleccionada }}
+    </span>
 
       </div>
 
 
-      @if (disponibilidad.length === 0) {
+      @if (disponibilidad().length === 0) {
 
       <p class="sin-disponibilidad">
         No hay horarios disponibles para este día.
@@ -114,43 +114,70 @@
 
       } @else {
 
-      @for (hora of disponibilidad; track hora.horaInicio) {
+      @for (hora of disponibilidad(); track hora.horaInicio) {
 
       <div class="horario">
 
         <div>
 
-              <span class="hora">
-                {{ hora.horaInicio.substring(0, 5) }}
-                -
-                {{ hora.horaFin.substring(0, 5) }}
-              </span>
+          <span class="hora">
+            {{ hora.horaInicio.substring(0, 5) }}
+            -
+            {{ hora.horaFin.substring(0, 5) }}
+          </span>
 
           <span class="plazas">
 
-                @if (hora.plazasDisponibles === 0) {
+            @if (hora.plazasDisponibles === 0) {
 
-                  Sin plazas disponibles
+              Sin plazas disponibles
 
-                } @else {
+            } @else {
 
-                  {{ hora.plazasDisponibles }}
-                  plazas disponibles
+              {{ hora.plazasDisponibles }}
+              plazas disponibles
 
-                }
+            }
 
-              </span>
+          </span>
 
         </div>
 
 
+        <!-- BOTÓN RESERVAR / CANCELAR -->
+
+        @if (tieneReserva(hora.horaInicio)) {
+
         <button
           type="button"
           [disabled]="
-                hora.plazasDisponibles === 0 ||
-                (horaReservando !== null &&
-                 horaReservando !== hora.horaInicio)
-              "
+              horaReservando() !== null &&
+              horaReservando() !== hora.horaInicio
+            "
+          (click)="cancelarReserva(hora.horaInicio)"
+        >
+
+          @if (esHoraReservando(hora.horaInicio)) {
+
+          CANCELANDO...
+
+          } @else {
+
+          CANCELAR RESERVA
+
+          }
+
+        </button>
+
+        } @else {
+
+        <button
+          type="button"
+          [disabled]="
+              hora.plazasDisponibles === 0 ||
+              (horaReservando() !== null &&
+               horaReservando() !== hora.horaInicio)
+            "
           (click)="reservar(hora.horaInicio)"
         >
 
@@ -166,6 +193,8 @@
 
         </button>
 
+        }
+
       </div>
 
       }
@@ -173,7 +202,6 @@
       }
 
     </section>
-
   </section>
 
 </main>

@@ -1,0 +1,123 @@
+.perfil {
+  min-height: 100vh;
+
+  background: #080808;
+  color: #fff;
+
+  padding: 3rem 6rem;
+  box-sizing: border-box;
+}
+
+.perfil-header {
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  display: block;
+
+  color: #777;
+
+  font-size: 0.75rem;
+  letter-spacing: 0.3rem;
+}
+
+.perfil-content {
+  max-width: 900px;
+
+  margin-top: 8rem;
+}
+
+.perfil-intro {
+
+  h1 {
+    margin: 1.5rem 0 0;
+
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+  }
+
+  p {
+    margin-top: 2rem;
+
+    color: #888;
+
+    font-size: 1.05rem;
+  }
+}
+
+.datos {
+  margin-top: 5rem;
+
+  max-width: 600px;
+
+  border-top: 1px solid #222;
+}
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+
+  padding: 1.5rem 0;
+
+  border-bottom: 1px solid #222;
+}
+
+.dato-label {
+  color: #666;
+
+  font-size: 0.7rem;
+  letter-spacing: 0.15rem;
+}
+
+.dato-valor {
+  color: #fff;
+
+  font-size: 0.95rem;
+
+  text-align: right;
+}
+
+.estado {
+  margin-top: 4rem;
+
+  color: #666;
+
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+}
+
+.error {
+  margin-top: 4rem;
+
+  color: #ff6b6b;
+
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+
+  .perfil {
+    padding: 2rem;
+  }
+
+  .perfil-content {
+    margin-top: 6rem;
+  }
+
+  .dato {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 0.5rem;
+  }
+
+  .dato-valor {
+    text-align: left;
+  }
+}

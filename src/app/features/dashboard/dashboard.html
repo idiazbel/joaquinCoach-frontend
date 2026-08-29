@@ -1,20 +1,92 @@
 <main class="dashboard">
+  <header class="dashboard-header">
+    ```
+    <span class="eyebrow"> JOAQUINCOACH </span>
+
+    <div class="header-actions">
+      <a routerLink="/dashboard" class="icon-button" aria-label="Inicio" title="Inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5.5 9.5V21h13V9.5" />
+          <path d="M9.5 21v-6h5v6" />
+        </svg>
+      </a>
+
+      <a routerLink="/perfil" class="icon-button" aria-label="Mi perfil" title="Mi perfil">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 21c.8-4 3.2-6 7-6s6.2 2 7 6" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Cerrar sesión"
+        title="Cerrar sesión"
+        (click)="cerrarSesion()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 3H5.5A1.5 1.5 0 0 0 4 4.5v15A1.5 1.5 0 0 0 5.5 21H10" />
+          <path d="M14 8l4 4-4 4" />
+          <path d="M18 12H9" />
+        </svg>
+      </button>
+    </div>
+    ```
+  </header>
 
   <section class="hero">
-
-    <span class="eyebrow">
-      JOAQUINCOACH
-    </span>
-
+    ```
     <h1>
-      Tu entrenamiento.<br>
+      Tu entrenamiento.<br />
       Sin excusas.
     </h1>
 
-    <p>
-      Gestiona tus sesiones, reservas y evolución.
-    </p>
+    <p>Gestiona tus sesiones y reservas.</p>
 
+    <!-- PRÓXIMA RESERVA -->
+
+    @if (cargandoReserva()) {
+      <section class="proxima-reserva cargando">
+        <span> CARGANDO... </span>
+      </section>
+    } @else if (proximaReserva()) {
+      <section class="proxima-reserva">
+        <div class="reserva-header">
+          <span class="eyebrow"> PRÓXIMA SESIÓN </span>
+
+          <span class="estado"> RESERVADA </span>
+        </div>
+
+        <div class="reserva-contenido">
+          <span class="fecha">
+            {{ formatearFecha(proximaReserva()!.fecha) }}
+          </span>
+
+          <span class="hora">
+            {{ proximaReserva()!.horaInicio.substring(0, 5) }}
+            —
+            {{ proximaReserva()!.horaFin.substring(0, 5) }}
+          </span>
+        </div>
+
+        <a routerLink="/mis-reservas" class="enlace-reservas"> VER MIS RESERVAS </a>
+      </section>
+    } @else {
+      <section class="sin-reserva">
+        <span class="eyebrow"> PRÓXIMA SESIÓN </span>
+
+        <p>No tienes ninguna sesión reservada.</p>
+      </section>
+    }
+
+    <!-- ACCIONES -->
+
+    <div class="acciones">
+      <a routerLink="/reservas" class="accion principal"> RESERVAR SESIÓN </a>
+
+      <a routerLink="/mis-reservas" class="accion secundaria"> MIS RESERVAS </a>
+    </div>
   </section>
-
 </main>
