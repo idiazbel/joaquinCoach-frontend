@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ReservaService } from '../../core/services/reserva/reserva';
 import { DisponibilidadResponse } from '../../core/models/disponibilidad-response.model';
@@ -7,7 +8,7 @@ import { ReservaResponse } from '../../core/models/reserva-response.model';
 @Component({
   selector: 'app-reservas',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './reservas.html',
   styleUrl: './reservas.scss',
 })
@@ -55,7 +56,16 @@ export class Reservas implements OnInit {
   }
 
   mesAnterior(): void {
-    this.mesActual = new Date(this.mesActual.getFullYear(), this.mesActual.getMonth() - 1, 1);
+    if (!this.puedeIrMesAnterior()) {
+      return;
+    }
+
+    this.mesActual = new Date(
+      this.mesActual.getFullYear(),
+      this.mesActual.getMonth() - 1,
+      1
+    );
+
     this.generarCalendario();
   }
 
@@ -155,7 +165,6 @@ export class Reservas implements OnInit {
   obtenerNombreMes(): string {
     return this.mesActual.toLocaleDateString('es-ES', {
       month: 'long',
-      year: 'numeric',
     });
   }
 
@@ -236,6 +245,18 @@ export class Reservas implements OnInit {
         reserva.fecha === this.fechaSeleccionada &&
         reserva.horaInicio.substring(0, 5) === horaInicio.substring(0, 5) &&
         reserva.estado === 'ACTIVA',
+    );
+  }
+
+  puedeIrMesAnterior(): boolean {
+    const hoy = new Date();
+
+    return (
+      this.mesActual.getFullYear() > hoy.getFullYear() ||
+      (
+        this.mesActual.getFullYear() === hoy.getFullYear() &&
+        this.mesActual.getMonth() > hoy.getMonth()
+      )
     );
   }
 }

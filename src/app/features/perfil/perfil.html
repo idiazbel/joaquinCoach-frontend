@@ -1,13 +1,10 @@
 <main class="perfil">
 
   <header class="perfil-header">
-
     <span class="eyebrow">
       JOAQUINCOACH
     </span>
-
   </header>
-
 
   <section class="perfil-content">
 
@@ -27,84 +24,157 @@
 
     </div>
 
-
-    @if (cargando) {
+    @if (cargando()) {
 
     <p class="estado">
       CARGANDO...
     </p>
 
-    } @else if (error) {
+    } @else if (error() && !usuario()) {
 
     <p class="error">
-      {{ error }}
+      {{ error() }}
     </p>
 
-    } @else if (usuario) {
+    } @else if (usuario()) {
+
+    @if (!editando()) {
 
     <section class="datos">
 
       <div class="dato">
-
-          <span class="dato-label">
-            NOMBRE
-          </span>
-
+        <span class="dato-label">NOMBRE</span>
         <span class="dato-valor">
-            {{ usuario.nombre }}
-          </span>
+              {{ usuario()!.nombre }}
+            </span>
+      </div>
+
+      <div class="dato">
+        <span class="dato-label">APELLIDOS</span>
+        <span class="dato-valor">
+              {{ usuario()!.apellidos }}
+            </span>
+      </div>
+
+      <div class="dato">
+        <span class="dato-label">EMAIL</span>
+        <span class="dato-valor">
+              {{ usuario()!.email }}
+            </span>
+      </div>
+
+      <div class="dato">
+        <span class="dato-label">TIPO DE CUENTA</span>
+        <span class="dato-valor">
+              {{ usuario()!.rol }}
+            </span>
+      </div>
+
+      <div class="dato">
+        <span class="dato-label">MIEMBRO DESDE</span>
+        <span class="dato-valor">
+              {{ usuario()!.fechaCreacion | date:'dd/MM/yyyy' }}
+            </span>
+      </div>
+
+    </section>
+
+    <div class="acciones">
+
+      <button
+        type="button"
+        class="editar-button"
+        (click)="activarEdicion()"
+      >
+        EDITAR PERFIL
+      </button>
+
+    </div>
+
+    @if (mensaje()) {
+
+    <p class="mensaje">
+      {{ mensaje() }}
+    </p>
+
+    }
+
+    } @else {
+
+    <section class="formulario">
+
+      <div class="campo">
+
+        <label for="nombre">
+          NOMBRE
+        </label>
+
+        <input
+          id="nombre"
+          type="text"
+          [(ngModel)]="nombre"
+          autocomplete="given-name"
+        />
 
       </div>
 
+      <div class="campo">
 
-      <div class="dato">
+        <label for="apellidos">
+          APELLIDOS
+        </label>
 
-          <span class="dato-label">
-            APELLIDOS
-          </span>
-
-        <span class="dato-valor">
-            {{ usuario.apellidos }}
-          </span>
-
-      </div>
-
-
-      <div class="dato">
-
-          <span class="dato-label">
-            EMAIL
-          </span>
-
-        <span class="dato-valor">
-            {{ usuario.email }}
-          </span>
+        <input
+          id="apellidos"
+          type="text"
+          [(ngModel)]="apellidos"
+          autocomplete="family-name"
+        />
 
       </div>
 
+      <div class="campo">
 
-      <div class="dato">
+        <label for="email">
+          EMAIL
+        </label>
 
-          <span class="dato-label">
-            TIPO DE CUENTA
-          </span>
-
-        <span class="dato-valor">
-            {{ usuario.rol }}
-          </span>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+        />
 
       </div>
 
+      @if (error()) {
 
-      <div class="dato">
+      <p class="error">
+        {{ error() }}
+      </p>
 
-          <span class="dato-label">
-            MIEMBRO DESDE
-          </span>
+      }
 
-        <span class="dato-valor">
-            {{ usuario.fechaCreacion | date:'dd/MM/yyyy' }}
-          </span>
+      <div class="acciones-formulario">
+
+        <button
+          type="button"
+          class="guardar-button"
+          [disabled]="guardando()"
+          (click)="guardarCambios()"
+        >
+          {{ guardando() ? 'GUARDANDO...' : 'GUARDAR CAMBIOS' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancelar-button"
+          [disabled]="guardando()"
+          (click)="cancelarEdicion()"
+        >
+          CANCELAR
+        </button>
 
       </div>
 
@@ -112,6 +182,9 @@
 
     }
 
+    }
+
   </section>
 
 </main>
+

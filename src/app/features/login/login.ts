@@ -35,7 +35,11 @@ export class Login {
 
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
-        this.router.navigate(['/dashboard']);
+        if (this.authService.esAdmin()) {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/dashboard']);
+        }
       },
 
       error: () => {

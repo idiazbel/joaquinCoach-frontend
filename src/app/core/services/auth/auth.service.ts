@@ -6,8 +6,8 @@ import { environment } from '../../../../environments/environment';
 import { LoginRequest } from '../../models/login-request.model';
 import { LoginResponse } from '../../models/login-response.model';
 import { RegistroRequest } from '../../models/registro-request.model';
-import { TokenService } from '../token/token.service';
 import { UsuarioResponse } from '../../models/usuario-response.model';
+import { TokenService } from '../token/token.service';
 
 @Injectable({
   providedIn: 'root',
@@ -38,7 +38,19 @@ export class AuthService {
     return this.tokenService.existeToken();
   }
 
+  esAdmin(): boolean {
+    return this.tokenService.obtenerRol() === 'ADMIN';
+  }
+
   obtenerMiPerfil(): Observable<UsuarioResponse> {
-    return this.http.get<UsuarioResponse>(`${environment.apiUrl}/usuarios/me`);
+    return this.http.get<UsuarioResponse>(`${this.apiUrl}/usuarios/me`);
+  }
+
+  actualizarMiPerfil(datos: {
+    nombre: string;
+    apellidos: string;
+    email: string;
+  }): Observable<UsuarioResponse> {
+    return this.http.put<UsuarioResponse>(`${this.apiUrl}/usuarios/me`, datos);
   }
 }

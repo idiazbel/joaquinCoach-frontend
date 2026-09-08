@@ -1,11 +1,15 @@
 .perfil {
   min-height: 100vh;
+  width: 100%;
+
+  box-sizing: border-box;
 
   background: #080808;
   color: #fff;
 
-  padding: 3rem 6rem;
-  box-sizing: border-box;
+  padding:
+    clamp(1.5rem, 4vw, 3rem)
+    clamp(1.25rem, 7vw, 7rem);
 }
 
 .perfil-header {
@@ -18,106 +22,359 @@
 
   color: #777;
 
-  font-size: 0.75rem;
-  letter-spacing: 0.3rem;
+  font-size: clamp(0.65rem, 0.8vw, 0.75rem);
+  letter-spacing: clamp(0.18rem, 0.3vw, 0.3rem);
 }
 
-.perfil-content {
-  max-width: 900px;
+/* =========================
+   CONTENIDO
+   ========================= */
 
-  margin-top: 8rem;
+.perfil-content {
+  width: 100%;
+
+  margin-top: clamp(5rem, 10vw, 9rem);
 }
 
 .perfil-intro {
+  width: 100%;
 
   h1 {
-    margin: 1.5rem 0 0;
+    margin: clamp(1rem, 2vw, 1.5rem) 0 0;
 
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 0.95;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.9;
     letter-spacing: -0.06em;
     font-weight: 500;
+
+    overflow-wrap: break-word;
   }
 
   p {
-    margin-top: 2rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
 
     color: #888;
 
-    font-size: 1.05rem;
+    font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+    line-height: 1.6;
   }
 }
 
-.datos {
-  margin-top: 5rem;
+/* =========================
+   DATOS DEL PERFIL
+   ========================= */
 
-  max-width: 600px;
+.datos {
+  width: 100%;
+
+  margin-top: clamp(3rem, 7vw, 5rem);
 
   border-top: 1px solid #222;
 }
 
 .dato {
   display: flex;
+
   justify-content: space-between;
   align-items: center;
 
-  gap: 2rem;
+  width: 100%;
 
-  padding: 1.5rem 0;
+  gap: clamp(1rem, 4vw, 4rem);
+
+  padding: clamp(1.1rem, 2vw, 1.5rem) 0;
 
   border-bottom: 1px solid #222;
+
+  box-sizing: border-box;
 }
 
 .dato-label {
+  flex-shrink: 0;
+
   color: #666;
 
-  font-size: 0.7rem;
-  letter-spacing: 0.15rem;
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
 }
 
 .dato-valor {
+  min-width: 0;
+
   color: #fff;
 
-  font-size: 0.95rem;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
 
   text-align: right;
+
+  overflow-wrap: anywhere;
 }
 
+/* =========================
+   BOTÓN EDITAR
+   ========================= */
+
+.acciones {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.editar-button,
+.guardar-button,
+.cancelar-button {
+  min-height: 44px;
+
+  padding:
+    clamp(0.75rem, 1.5vw, 0.9rem)
+    clamp(1rem, 2vw, 1.5rem);
+
+  border: 1px solid #333;
+
+  background: transparent;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.editar-button:hover,
+.guardar-button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+.cancelar-button {
+  color: #777;
+}
+
+.cancelar-button:hover {
+  border-color: #666;
+  color: #fff;
+}
+
+.editar-button:disabled,
+.guardar-button:disabled,
+.cancelar-button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   MENSAJES
+   ========================= */
+
 .estado {
-  margin-top: 4rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 
   color: #666;
 
-  font-size: 0.8rem;
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
   letter-spacing: 0.1rem;
 }
 
 .error {
-  margin-top: 4rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
 
   color: #ff6b6b;
 
-  font-size: 0.85rem;
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
+
+  line-height: 1.5;
 }
 
-@media (max-width: 700px) {
+.mensaje {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+
+  color: #777;
+
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+  letter-spacing: 0.08rem;
+}
+
+/* =========================
+   FORMULARIO
+   ========================= */
+
+.formulario {
+  width: 100%;
+
+  margin-top: clamp(3rem, 7vw, 5rem);
+
+  border-top: 1px solid #222;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.7rem;
+
+  width: 100%;
+
+  padding: clamp(1.1rem, 2vw, 1.5rem) 0;
+
+  border-bottom: 1px solid #222;
+
+  box-sizing: border-box;
+}
+
+.campo label {
+  color: #666;
+
+  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
+  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
+}
+
+.campo input {
+  width: 100%;
+
+  min-height: 44px;
+
+  padding: 0.7rem 0;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-bottom: 1px solid #333;
+
+  background: transparent;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.campo input:focus {
+  border-bottom-color: #fff;
+}
+
+/* =========================
+   BOTONES FORMULARIO
+   ========================= */
+
+.acciones-formulario {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 1rem;
+
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 900px) {
 
   .perfil {
-    padding: 2rem;
+    padding:
+      clamp(1.5rem, 5vw, 3rem)
+      clamp(1.5rem, 5vw, 4rem);
   }
 
   .perfil-content {
-    margin-top: 6rem;
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .perfil-intro h1 {
+    font-size: clamp(3.5rem, 11vw, 6rem);
+  }
+}
+
+/* =========================
+   MÓVIL
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .perfil {
+    padding:
+      1.5rem
+      1.25rem;
+  }
+
+  .perfil-content {
+    margin-top: 5rem;
+  }
+
+  .perfil-intro h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  .perfil-intro p {
+    max-width: 100%;
   }
 
   .dato {
-    align-items: flex-start;
     flex-direction: column;
+
+    align-items: flex-start;
 
     gap: 0.5rem;
   }
 
   .dato-valor {
+    width: 100%;
+
     text-align: left;
+  }
+
+  .acciones {
+    width: 100%;
+  }
+
+  .editar-button {
+    width: 100%;
+  }
+
+  .acciones-formulario {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .guardar-button,
+  .cancelar-button {
+    width: 100%;
+  }
+}
+
+/* =========================
+   MÓVIL PEQUEÑO
+   ========================= */
+
+@media (max-width: 380px) {
+
+  .perfil {
+    padding:
+      1.25rem
+      1rem;
+  }
+
+  .perfil-content {
+    margin-top: 4rem;
+  }
+
+  .perfil-intro h1 {
+    font-size: 2.8rem;
+  }
+
+  .dato {
+    padding: 1rem 0;
   }
 }

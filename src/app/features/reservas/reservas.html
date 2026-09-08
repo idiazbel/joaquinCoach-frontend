@@ -2,13 +2,39 @@
 
   <section class="reservas-container">
 
-    <span class="eyebrow">
-  JOAQUINCOACH
-</span>
+    <header class="reservas-header">
 
-    <h1>cle
-      Reserva tu sesión.
-    </h1>
+      <button
+        type="button"
+        class="volver-button"
+        routerLink="/dashboard"
+      >
+        ← VOLVER
+      </button>
+
+      <span class="eyebrow">
+        JOAQUINCOACH
+      </span>
+
+    </header>
+
+
+    <div class="reservas-intro">
+
+      <span class="eyebrow">
+        RESERVAS
+      </span>
+
+      <h1>
+        Reserva tu sesión.
+      </h1>
+
+      <p>
+        Selecciona un día y el horario que mejor te venga.
+      </p>
+
+    </div>
+
 
     <!-- CALENDARIO -->
 
@@ -19,7 +45,9 @@
         <button
           type="button"
           class="mes-button"
+          [disabled]="!puedeIrMesAnterior()"
           (click)="mesAnterior()"
+          aria-label="Mes anterior"
         >
           ‹
         </button>
@@ -32,13 +60,16 @@
           type="button"
           class="mes-button"
           (click)="mesSiguiente()"
+          aria-label="Mes siguiente"
         >
           ›
         </button>
 
       </div>
 
+
       <div class="dias-semana">
+
         <span>L</span>
         <span>M</span>
         <span>X</span>
@@ -46,7 +77,9 @@
         <span>V</span>
         <span>S</span>
         <span>D</span>
+
       </div>
+
 
       <div class="dias">
 
@@ -95,13 +128,13 @@
 
       <div class="horarios-header">
 
-    <span class="eyebrow">
-      HORARIOS DISPONIBLES
-    </span>
+        <span class="eyebrow">
+          HORARIOS DISPONIBLES
+        </span>
 
         <span class="fecha">
-      {{ fechaSeleccionada }}
-    </span>
+          {{ fechaSeleccionada }}
+        </span>
 
       </div>
 
@@ -118,42 +151,41 @@
 
       <div class="horario">
 
-        <div>
+        <div class="horario-info">
 
-          <span class="hora">
-            {{ hora.horaInicio.substring(0, 5) }}
-            -
-            {{ hora.horaFin.substring(0, 5) }}
-          </span>
+              <span class="hora">
+                {{ hora.horaInicio.substring(0, 5) }}
+                -
+                {{ hora.horaFin.substring(0, 5) }}
+              </span>
 
           <span class="plazas">
 
-            @if (hora.plazasDisponibles === 0) {
+                @if (hora.plazasDisponibles === 0) {
 
-              Sin plazas disponibles
+                  Sin plazas disponibles
 
-            } @else {
+                } @else {
 
-              {{ hora.plazasDisponibles }}
-              plazas disponibles
+                  {{ hora.plazasDisponibles }}
+                  plazas disponibles
 
-            }
+                }
 
-          </span>
+              </span>
 
         </div>
 
-
-        <!-- BOTÓN RESERVAR / CANCELAR -->
 
         @if (tieneReserva(hora.horaInicio)) {
 
         <button
           type="button"
+          class="cancelar-button"
           [disabled]="
-              horaReservando() !== null &&
-              horaReservando() !== hora.horaInicio
-            "
+                  horaReservando() !== null &&
+                  horaReservando() !== hora.horaInicio
+                "
           (click)="cancelarReserva(hora.horaInicio)"
         >
 
@@ -173,11 +205,12 @@
 
         <button
           type="button"
+          class="reservar-button"
           [disabled]="
-              hora.plazasDisponibles === 0 ||
-              (horaReservando() !== null &&
-               horaReservando() !== hora.horaInicio)
-            "
+                  hora.plazasDisponibles === 0 ||
+                  (horaReservando() !== null &&
+                  horaReservando() !== hora.horaInicio)
+                "
           (click)="reservar(hora.horaInicio)"
         >
 
@@ -202,6 +235,7 @@
       }
 
     </section>
+
   </section>
 
 </main>

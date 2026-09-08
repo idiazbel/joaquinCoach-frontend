@@ -1,0 +1,552 @@
+<section class="page">
+
+  <!-- =========================
+       CABECERA
+       ========================= -->
+
+  <header class="admin-header">
+
+    <div>
+      <span class="eyebrow">ADMINISTRACIÓN</span>
+
+      <h1>Reservas</h1>
+
+      <p>
+        Gestiona y supervisa todas las sesiones de JCoach.
+      </p>
+    </div>
+
+  </header>
+
+  <nav class="admin-navigation">
+
+    <a
+      routerLink="/admin"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Reservas
+    </a>
+
+    <a
+      routerLink="/admin/agenda"
+      routerLinkActive="active"
+    >
+      Agenda
+    </a>
+
+  </nav>
+  <!-- =========================
+       ESTADÍSTICAS
+       ========================= -->
+
+  <section class="stats">
+
+    <article class="stat-card">
+      <span>Total reservas</span>
+      <strong>{{ totalReservas() }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Activas</span>
+      <strong>{{ reservasActivas() }}</strong>
+    </article>
+
+    <article class="stat-card">
+      <span>Canceladas</span>
+      <strong>{{ reservasCanceladas() }}</strong>
+    </article>
+
+  </section>
+
+
+  <!-- =========================
+       FILTROS
+       ========================= -->
+
+  <section class="filters">
+
+    <!-- BUSCADOR -->
+
+    <div class="search-box">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="text"
+        placeholder="Buscar cliente o email..."
+        [ngModel]="textoBusqueda()"
+        (ngModelChange)="textoBusqueda.set($event)"
+      />
+
+    </div>
+
+
+    <!-- ESTADO -->
+
+    <div class="status-filters">
+
+      <button
+        type="button"
+        [class.active]="filtroEstado() === 'TODAS'"
+        (click)="cambiarEstado('TODAS')"
+      >
+        Todas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="filtroEstado() === 'ACTIVA'"
+        (click)="cambiarEstado('ACTIVA')"
+      >
+        Activas
+      </button>
+
+      <button
+        type="button"
+        [class.active]="filtroEstado() === 'CANCELADA'"
+        (click)="cambiarEstado('CANCELADA')"
+      >
+        Canceladas
+      </button>
+
+    </div>
+
+
+    <!-- FECHA -->
+
+    <div class="date-filter">
+
+      <input
+        type="date"
+        [ngModel]="filtroFecha()"
+        (ngModelChange)="filtroFecha.set($event)"
+      />
+
+    </div>
+
+
+    <!-- ORDENACIÓN -->
+
+    <div class="sort-filter">
+
+      <select
+        [ngModel]="orden()"
+        (ngModelChange)="cambiarOrden($event)"
+      >
+
+        <option value="ASC">
+          Próximas primero
+        </option>
+
+        <option value="DESC">
+          Más lejanas primero
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- LIMPIAR -->
+
+    <button
+      type="button"
+      class="clear-filters"
+      (click)="limpiarFiltros()"
+    >
+      Limpiar
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       ERROR
+       ========================= -->
+
+  @if (error()) {
+
+  <div class="admin-error">
+    {{ error() }}
+  </div>
+
+  }
+
+
+  <!-- =========================
+       RESULTADOS
+       ========================= -->
+
+  <div class="results-info">
+
+    <span>
+      {{ totalFiltradas() }}
+      {{ totalFiltradas() === 1 ? 'reserva' : 'reservas' }}
+    </span>
+
+  </div>
+
+
+  <!-- =========================
+       LISTADO
+       ========================= -->
+
+  <section class="reservas-list">
+
+    <!-- CARGANDO -->
+
+    @if (cargando()) {
+
+    <div class="loading-state">
+
+        <span>
+          Cargando reservas...
+        </span>
+
+    </div>
+
+    } @else {
+
+    <!-- CABECERA LISTADO -->
+
+    @if (reservasFiltradas().length > 0) {
+
+    <div class="list-header">
+
+      <span>Cliente</span>
+      <span>Fecha</span>
+      <span>Hora</span>
+      <span>Estado</span>
+
+    </div>
+
+    }
+
+
+    <!-- RESERVAS -->
+
+    @for (
+    reserva of reservasFiltradas();
+    track reserva.id
+    ) {
+
+    <article
+      class="reserva-row"
+      [class.selected]="
+            reservaSeleccionada()?.id === reserva.id
+          "
+      (click)="abrirDetalle(reserva)"
+    >
+
+      <!-- CLIENTE -->
+
+      <div class="cliente">
+
+        <strong>
+          {{ reserva.nombreUsuario }}
+          {{ reserva.apellidosUsuario }}
+        </strong>
+
+        <small>
+          {{ reserva.emailUsuario }}
+        </small>
+
+      </div>
+
+
+      <!-- FECHA -->
+
+      <div class="fecha">
+
+        {{ formatearFecha(reserva.fecha) }}
+
+      </div>
+
+
+      <!-- HORA -->
+
+      <div class="hora">
+
+        {{ reserva.horaInicio.substring(0, 5) }}
+        -
+        {{ reserva.horaFin.substring(0, 5) }}
+
+      </div>
+
+
+      <!-- ESTADO -->
+
+      <div>
+
+            <span
+              class="estado"
+              [class.activa]="
+                reserva.estado === 'ACTIVA'
+              "
+              [class.cancelada]="
+                reserva.estado === 'CANCELADA'
+              "
+            >
+              {{ reserva.estado }}
+            </span>
+
+      </div>
+
+    </article>
+
+    }
+
+
+    <!-- SIN RESULTADOS -->
+
+    @if (reservasFiltradas().length === 0) {
+
+    <div class="empty-state">
+
+      <strong>
+        No hay reservas
+      </strong>
+
+      <span>
+            No se encontraron reservas con los filtros seleccionados.
+          </span>
+
+      <button
+        type="button"
+        (click)="limpiarFiltros()"
+      >
+        Limpiar filtros
+      </button>
+
+    </div>
+
+    }
+
+    }
+
+  </section>
+
+
+  <!-- =========================
+       OVERLAY
+       ========================= -->
+
+  @if (reservaSeleccionada()) {
+
+  <div
+    class="detail-overlay"
+    (click)="cerrarDetalle()"
+  ></div>
+
+  }
+
+
+  <!-- =========================
+       PANEL LATERAL
+       ========================= -->
+
+  @if (reservaSeleccionada(); as reserva) {
+
+  <aside class="detail-panel">
+
+    <!-- CABECERA -->
+
+    <header class="detail-header">
+
+      <div>
+
+          <span class="detail-eyebrow">
+            DETALLE DE RESERVA
+          </span>
+
+        <h2>Sesión</h2>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Cerrar"
+        (click)="cerrarDetalle()"
+      >
+        ×
+      </button>
+
+    </header>
+
+
+    <!-- ESTADO -->
+
+    <div class="detail-status">
+
+        <span
+          class="estado"
+          [class.activa]="
+            reserva.estado === 'ACTIVA'
+          "
+          [class.cancelada]="
+            reserva.estado === 'CANCELADA'
+          "
+        >
+          {{ reserva.estado }}
+        </span>
+
+    </div>
+
+
+    <!-- CLIENTE -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          CLIENTE
+        </span>
+
+      <div class="client-detail">
+
+        <div class="client-avatar">
+          {{ reserva.nombreUsuario.charAt(0).toUpperCase() }}
+        </div>
+
+        <div>
+
+          <strong>
+            {{ reserva.nombreUsuario }}
+            {{ reserva.apellidosUsuario }}
+          </strong>
+
+          <span>
+              Cliente
+            </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          CONTACTO
+        </span>
+
+
+      <div class="detail-item">
+
+          <span class="item-label">
+            Email
+          </span>
+
+        <span class="item-value">
+            {{ reserva.emailUsuario }}
+          </span>
+
+      </div>
+
+
+      <div class="detail-item">
+
+          <span class="item-label">
+            Teléfono
+          </span>
+
+        <span class="item-value">
+
+            @if (reserva.telefonoUsuario) {
+
+              {{ reserva.telefonoUsuario }}
+
+            } @else {
+
+              No disponible
+
+            }
+
+          </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- SESIÓN -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          SESIÓN
+        </span>
+
+
+      <div class="detail-item">
+
+          <span class="item-label">
+            Fecha
+          </span>
+
+        <span class="item-value">
+            {{ formatearFecha(reserva.fecha) }}
+          </span>
+
+      </div>
+
+
+      <div class="detail-item">
+
+          <span class="item-label">
+            Horario
+          </span>
+
+        <span class="item-value">
+            {{ reserva.horaInicio.substring(0, 5) }}
+            -
+            {{ reserva.horaFin.substring(0, 5) }}
+          </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACCIONES
+         ========================= -->
+
+    @if (reserva.estado === 'ACTIVA') {
+
+    <section class="detail-actions">
+
+      <button
+        type="button"
+        class="cancel-reservation-button"
+        [disabled]="cancelando()"
+        (click)="cancelarReserva()"
+      >
+
+        @if (cancelando()) {
+
+        Cancelando...
+
+        } @else {
+
+        Cancelar reserva
+
+        }
+
+      </button>
+
+    </section>
+
+    }
+
+  </aside>
+
+  }
+
+</section>

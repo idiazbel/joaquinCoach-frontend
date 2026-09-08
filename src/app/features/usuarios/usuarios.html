@@ -1,0 +1,160 @@
+<section class="usuarios-page">
+
+  <div class="usuarios-header">
+
+    <div>
+      <span class="admin-label">ADMINISTRACIÓN</span>
+
+      <h1>Usuarios</h1>
+
+      <p>
+        Gestiona los usuarios registrados en JCoach.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-recargar"
+      (click)="cargarUsuarios()"
+      [disabled]="cargando()"
+    >
+      ↻ Recargar
+    </button>
+
+  </div>
+
+  @if (cargando()) {
+
+  <div class="estado">
+    <p>Cargando usuarios...</p>
+  </div>
+
+  } @else if (error()) {
+
+  <div class="estado error">
+
+    <p>{{ error() }}</p>
+
+    <button
+      type="button"
+      class="btn-reintentar"
+      (click)="cargarUsuarios()"
+    >
+      Reintentar
+    </button>
+
+  </div>
+
+  } @else {
+
+  <div class="usuarios-card">
+
+    <div class="tabla-wrapper">
+
+      <table>
+
+        <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Fecha de registro</th>
+          <th>Acciones</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        @for (usuario of usuarios(); track usuario.id) {
+
+        <tr>
+
+          <td>
+            #{{ usuario.id }}
+          </td>
+
+          <td>
+            <div class="usuario-info">
+
+              <strong>
+                {{ usuario.nombre }}
+                {{ usuario.apellidos }}
+              </strong>
+
+            </div>
+          </td>
+
+          <td>
+            {{ usuario.email }}
+          </td>
+
+          <td>
+
+                  <span
+                    class="rol"
+                    [class]="obtenerClaseRol(usuario.rol)"
+                  >
+                    {{ usuario.rol }}
+                  </span>
+
+          </td>
+
+          <td>
+            {{ usuario.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
+          </td>
+
+          <td>
+
+            <div class="acciones">
+
+              <button
+                type="button"
+                class="btn-rol"
+                (click)="cambiarRol(usuario)"
+              >
+                Cambiar rol
+              </button>
+
+              <button
+                type="button"
+                class="btn-eliminar"
+                (click)="eliminarUsuario(usuario)"
+              >
+                Eliminar
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        } @empty {
+
+        <tr>
+
+          <td
+            colspan="6"
+            class="sin-usuarios"
+          >
+            No hay usuarios registrados.
+          </td>
+
+        </tr>
+
+        }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  }
+
+</section>
