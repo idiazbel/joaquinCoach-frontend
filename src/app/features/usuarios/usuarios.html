@@ -1,160 +1,857 @@
 <section class="usuarios-page">
+  <!-- =========================
+       CABECERA
+       ========================= -->
 
-  <div class="usuarios-header">
-
+  <header class="usuarios-header">
     <div>
-      <span class="admin-label">ADMINISTRACIÓN</span>
+      <span class="eyebrow"> ADMINISTRACIÓN </span>
 
       <h1>Usuarios</h1>
 
-      <p>
-        Gestiona los usuarios registrados en JCoach.
-      </p>
+      <p>Gestiona clientes y administradores de JCoach.</p>
     </div>
 
-    <button
-      type="button"
-      class="btn-recargar"
-      (click)="cargarUsuarios()"
-      [disabled]="cargando()"
-    >
-      ↻ Recargar
-    </button>
+    <div class="usuarios-header-actions">
+      <button
+        type="button"
+        class="new-user-button"
+        (click)="abrirFormularioNuevoUsuario()"
+        [disabled]="creandoUsuario()"
+      >
+        <span>＋</span>
+        Nuevo usuario
+      </button>
 
-  </div>
-
-  @if (cargando()) {
-
-  <div class="estado">
-    <p>Cargando usuarios...</p>
-  </div>
-
-  } @else if (error()) {
-
-  <div class="estado error">
-
-    <p>{{ error() }}</p>
-
-    <button
-      type="button"
-      class="btn-reintentar"
-      (click)="cargarUsuarios()"
-    >
-      Reintentar
-    </button>
-
-  </div>
-
-  } @else {
-
-  <div class="usuarios-card">
-
-    <div class="tabla-wrapper">
-
-      <table>
-
-        <thead>
-
-        <tr>
-          <th>ID</th>
-          <th>Usuario</th>
-          <th>Email</th>
-          <th>Rol</th>
-          <th>Fecha de registro</th>
-          <th>Acciones</th>
-        </tr>
-
-        </thead>
-
-        <tbody>
-
-        @for (usuario of usuarios(); track usuario.id) {
-
-        <tr>
-
-          <td>
-            #{{ usuario.id }}
-          </td>
-
-          <td>
-            <div class="usuario-info">
-
-              <strong>
-                {{ usuario.nombre }}
-                {{ usuario.apellidos }}
-              </strong>
-
-            </div>
-          </td>
-
-          <td>
-            {{ usuario.email }}
-          </td>
-
-          <td>
-
-                  <span
-                    class="rol"
-                    [class]="obtenerClaseRol(usuario.rol)"
-                  >
-                    {{ usuario.rol }}
-                  </span>
-
-          </td>
-
-          <td>
-            {{ usuario.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
-          </td>
-
-          <td>
-
-            <div class="acciones">
-
-              <button
-                type="button"
-                class="btn-rol"
-                (click)="cambiarRol(usuario)"
-              >
-                Cambiar rol
-              </button>
-
-              <button
-                type="button"
-                class="btn-eliminar"
-                (click)="eliminarUsuario(usuario)"
-              >
-                Eliminar
-              </button>
-
-            </div>
-
-          </td>
-
-        </tr>
-
-        } @empty {
-
-        <tr>
-
-          <td
-            colspan="6"
-            class="sin-usuarios"
-          >
-            No hay usuarios registrados.
-          </td>
-
-        </tr>
-
-        }
-
-        </tbody>
-
-      </table>
-
+      <button
+        type="button"
+        class="reload-button"
+        (click)="cargarUsuarios()"
+        [disabled]="cargando()"
+      >
+        <span>↻</span>
+        Recargar
+      </button>
     </div>
+  </header>
 
+  <!-- =========================
+       ESTADÍSTICAS
+       ========================= -->
+
+  <section class="stats">
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Total usuarios</span>
+        <span class="stat-index">01</span>
+      </div>
+
+      <strong>
+        {{ totalUsuarios() }}
+      </strong>
+
+      <small> usuarios registrados </small>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Clientes</span>
+        <span class="stat-index">02</span>
+      </div>
+
+      <strong>
+        {{ totalClientes() }}
+      </strong>
+
+      <small> usuarios con acceso cliente </small>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Administradores</span>
+        <span class="stat-index">03</span>
+      </div>
+
+      <strong>
+        {{ totalAdministradores() }}
+      </strong>
+
+      <small> acceso administrativo </small>
+    </article>
+  </section>
+
+  <!-- =========================
+       ERROR
+       ========================= -->
+
+  @if (error()) {
+  <div class="usuarios-error">
+    {{ error() }}
   </div>
-
   }
 
+  <!-- =========================
+       FILTROS
+       ========================= -->
+
+  <section class="filters">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="text"
+        placeholder="Buscar cliente o email..."
+        [ngModel]="textoBusqueda()"
+        (ngModelChange)="textoBusqueda.set($event)"
+      />
+    </div>
+
+    <div class="role-filters">
+      <button
+        type="button"
+        [class.active]="filtroRol() === 'TODOS'"
+        (click)="cambiarRolFiltro('TODOS')"
+      >
+        Todos
+      </button>
+
+      <button
+        type="button"
+        [class.active]="filtroRol() === 'CLIENTE'"
+        (click)="cambiarRolFiltro('CLIENTE')"
+      >
+        Clientes
+      </button>
+
+      <button
+        type="button"
+        [class.active]="filtroRol() === 'ADMIN'"
+        (click)="cambiarRolFiltro('ADMIN')"
+      >
+        Administradores
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="clear-filters"
+      (click)="limpiarFiltros()"
+    >
+      Limpiar
+    </button>
+  </section>
+
+  <!-- =========================
+       RESULTADOS
+       ========================= -->
+
+  <div class="results-info">
+    <span>
+      {{ totalFiltrados() }}
+      {{ totalFiltrados() === 1 ? 'usuario' : 'usuarios' }}
+    </span>
+  </div>
+
+  <!-- =========================
+       LISTADO
+       ========================= -->
+
+  <section class="usuarios-container">
+    @if (cargando()) {
+    <div class="loading-state">
+      <div class="loading-line"></div>
+
+      <span>
+          Cargando usuarios...
+        </span>
+    </div>
+    } @else {
+    @if (usuariosFiltrados().length > 0) {
+    <div class="usuarios-list-header">
+      <span>Usuario</span>
+
+      <span>Email</span>
+
+      <span>Rol</span>
+
+      <span>Registro</span>
+    </div>
+    }
+
+    @for (
+    usuario of usuariosFiltrados();
+    track usuario.id
+    ) {
+    <article
+      class="usuario-row"
+      [class.selected]="
+            usuarioSeleccionado()?.id === usuario.id
+          "
+      (click)="abrirDetalle(usuario)"
+    >
+      <!-- USUARIO -->
+
+      <div class="usuario-cell">
+        <div class="usuario-avatar">
+          {{ obtenerIniciales(usuario) }}
+        </div>
+
+        <div class="usuario-info">
+          <strong>
+            {{ usuario.nombre }}
+            {{ usuario.apellidos }}
+          </strong>
+
+          <small>
+            ID #{{ usuario.id }}
+          </small>
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="email-cell">
+            <span>
+              {{ usuario.email }}
+            </span>
+      </div>
+
+      <!-- ROL -->
+
+      <div>
+            <span
+              class="rol"
+              [class]="obtenerClaseRol(usuario.rol)"
+            >
+              {{ obtenerTextoRol(usuario.rol) }}
+            </span>
+      </div>
+
+      <!-- FECHA -->
+
+      <div class="fecha-cell">
+            <span>
+              {{ formatearFecha(usuario.fechaCreacion) }}
+            </span>
+      </div>
+    </article>
+    }
+
+    @if (usuariosFiltrados().length === 0) {
+    <div class="empty-state">
+      <div class="empty-symbol">—</div>
+
+      <strong>
+        No hay usuarios
+      </strong>
+
+      <span>
+            No se encontraron usuarios con los filtros seleccionados.
+          </span>
+
+      <button
+        type="button"
+        (click)="limpiarFiltros()"
+      >
+        Limpiar filtros
+      </button>
+    </div>
+    }
+    }
+  </section>
+
+  <!-- =====================================================
+       OVERLAY NUEVO USUARIO
+       ===================================================== -->
+
+  @if (mostrarFormularioNuevoUsuario()) {
+  <div
+    class="detail-overlay"
+    (click)="cerrarFormularioNuevoUsuario()"
+  ></div>
+  }
+
+  <!-- =====================================================
+       PANEL NUEVO USUARIO
+       ===================================================== -->
+
+  @if (mostrarFormularioNuevoUsuario()) {
+  <aside class="detail-panel new-user-panel">
+
+    <!-- CABECERA -->
+
+    <header class="detail-header">
+      <div>
+          <span class="detail-eyebrow">
+            NUEVO USUARIO
+          </span>
+
+        <div class="detail-user-heading">
+          <div class="detail-avatar">
+            +
+          </div>
+
+          <div>
+            <h2>
+              Crear cliente
+            </h2>
+
+            <span>
+                Alta de nuevo usuario
+              </span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Cerrar"
+        (click)="cerrarFormularioNuevoUsuario()"
+      >
+        ×
+      </button>
+    </header>
+
+    <!-- INFORMACIÓN -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          DATOS DEL CLIENTE
+        </span>
+
+      <p class="section-description">
+        Introduce los datos básicos del nuevo cliente. La contraseña no se configura aquí.
+      </p>
+
+      <!-- NOMBRE -->
+
+      <div class="perfil-campo">
+        <label for="nuevoNombre">
+          NOMBRE
+        </label>
+
+        <input
+          id="nuevoNombre"
+          type="text"
+          [(ngModel)]="nuevoNombre"
+          placeholder="Nombre"
+          autocomplete="given-name"
+        />
+      </div>
+
+      <!-- APELLIDOS -->
+
+      <div class="perfil-campo">
+        <label for="nuevoApellidos">
+          APELLIDOS
+        </label>
+
+        <input
+          id="nuevoApellidos"
+          type="text"
+          [(ngModel)]="nuevoApellidos"
+          placeholder="Apellidos"
+          autocomplete="family-name"
+        />
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="perfil-campo">
+        <label for="nuevoEmail">
+          EMAIL
+        </label>
+
+        <input
+          id="nuevoEmail"
+          type="email"
+          [(ngModel)]="nuevoEmail"
+          placeholder="cliente@email.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <!-- TELÉFONO -->
+
+      <div class="perfil-campo">
+        <label for="nuevoTelefono">
+          TELÉFONO
+        </label>
+
+        <input
+          id="nuevoTelefono"
+          type="tel"
+          [(ngModel)]="nuevoTelefono"
+          placeholder="600 000 000"
+          autocomplete="tel"
+        />
+      </div>
+
+      <!-- ROL -->
+
+      <div class="perfil-campo">
+        <label for="nuevoRol">
+          TIPO DE USUARIO
+        </label>
+
+        <select
+          id="nuevoRol"
+          disabled
+        >
+          <option selected>
+            Cliente
+          </option>
+        </select>
+      </div>
+
+    </section>
+
+    <!-- ACTIVACIÓN -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          ACTIVACIÓN
+        </span>
+
+      <p class="section-description">
+        JCoach generará automáticamente el acceso inicial y enviará un correo al cliente para que establezca su propia contraseña.
+      </p>
+
+    </section>
+
+    <!-- ERROR -->
+
+    @if (errorNuevoUsuario()) {
+    <div class="perfil-error">
+      {{ errorNuevoUsuario() }}
+    </div>
+    }
+
+    <!-- ÉXITO -->
+
+    @if (mensajeNuevoUsuario()) {
+    <div class="perfil-mensaje">
+      {{ mensajeNuevoUsuario() }}
+    </div>
+    }
+
+    <!-- CREAR -->
+
+    <button
+      type="button"
+      class="save-profile-button"
+      [disabled]="creandoUsuario()"
+      (click)="crearUsuario()"
+    >
+      @if (creandoUsuario()) {
+      Creando usuario...
+      } @else {
+      Crear usuario
+      }
+    </button>
+
+  </aside>
+  }
+
+  <!-- =====================================================
+       OVERLAY DETALLE
+       ===================================================== -->
+
+  @if (usuarioSeleccionado()) {
+  <div
+    class="detail-overlay"
+    (click)="cerrarDetalle()"
+  ></div>
+  }
+
+  <!-- =====================================================
+       PANEL DETALLE
+       ===================================================== -->
+
+  @if (usuarioSeleccionado(); as usuario) {
+  <aside class="detail-panel">
+
+    <!-- CABECERA -->
+
+    <header class="detail-header">
+      <div>
+          <span class="detail-eyebrow">
+            PERFIL DE USUARIO
+          </span>
+
+        <div class="detail-user-heading">
+          <div class="detail-avatar">
+            {{ obtenerIniciales(usuario) }}
+          </div>
+
+          <div>
+            <h2>
+              {{ usuario.nombre }}
+              {{ usuario.apellidos }}
+            </h2>
+
+            <span>
+                Usuario #{{ usuario.id }}
+              </span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Cerrar"
+        (click)="cerrarDetalle()"
+      >
+        ×
+      </button>
+    </header>
+
+    <!-- ROL ACTUAL -->
+
+    <section class="detail-role">
+        <span class="section-label">
+          ROL ACTUAL
+        </span>
+
+      <span
+        class="rol detail-role-badge"
+        [class]="obtenerClaseRol(usuario.rol)"
+      >
+          {{ obtenerTextoRol(usuario.rol) }}
+        </span>
+    </section>
+
+    <!-- INFORMACIÓN -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          INFORMACIÓN
+        </span>
+
+      <div class="detail-item">
+          <span>
+            Nombre
+          </span>
+
+        <strong>
+          {{ usuario.nombre }}
+          {{ usuario.apellidos }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+          <span>
+            Email
+          </span>
+
+        <strong>
+          {{ usuario.email }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+          <span>
+            Fecha de registro
+          </span>
+
+        <strong>
+          {{ formatearFecha(usuario.fechaCreacion) }}
+        </strong>
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         PERFIL DEPORTIVO
+         ================================================= -->
+
+    @if (usuario.rol === 'CLIENTE') {
+
+    <section class="detail-section perfil-deportivo">
+
+          <span class="section-label">
+            PERFIL DEPORTIVO
+          </span>
+
+      <p class="section-description">
+        Gestiona la información deportiva y personal relacionada con el entrenamiento de este cliente.
+      </p>
+
+      @if (cargandoPerfilCliente()) {
+
+      <div class="perfil-loading">
+        Cargando perfil deportivo...
+      </div>
+
+      } @else if (errorPerfilCliente()) {
+
+      <div class="perfil-error">
+        {{ errorPerfilCliente() }}
+      </div>
+
+      } @else if (perfilCliente()) {
+
+      <!-- FECHA DE NACIMIENTO -->
+
+      <div class="perfil-campo">
+        <label for="fechaNacimientoCliente">
+          FECHA DE NACIMIENTO
+        </label>
+
+        <input
+          id="fechaNacimientoCliente"
+          type="date"
+          [(ngModel)]="fechaNacimientoCliente"
+        />
+      </div>
+
+      <!-- OBJETIVO -->
+
+      <div class="perfil-campo">
+        <label for="objetivoCliente">
+          OBJETIVO
+        </label>
+
+        <input
+          id="objetivoCliente"
+          type="text"
+          [(ngModel)]="objetivoCliente"
+          placeholder="Ej. Ganar masa muscular"
+        />
+      </div>
+
+      <!-- NIVEL -->
+
+      <div class="perfil-campo">
+        <label for="nivelCliente">
+          NIVEL
+        </label>
+
+        <select
+          id="nivelCliente"
+          [(ngModel)]="nivelCliente"
+        >
+          <option value="">
+            Sin especificar
+          </option>
+
+          <option value="PRINCIPIANTE">
+            Principiante
+          </option>
+
+          <option value="INTERMEDIO">
+            Intermedio
+          </option>
+
+          <option value="AVANZADO">
+            Avanzado
+          </option>
+        </select>
+      </div>
+
+      <!-- EXPERIENCIA -->
+
+      <div class="perfil-campo">
+        <label for="experienciaCliente">
+          EXPERIENCIA
+        </label>
+
+        <textarea
+          id="experienciaCliente"
+          [(ngModel)]="experienciaCliente"
+          rows="4"
+          placeholder="Experiencia deportiva del cliente..."
+        ></textarea>
+      </div>
+
+      <!-- LIMITACIONES -->
+
+      <div class="perfil-campo">
+        <label for="limitacionesCliente">
+          LIMITACIONES
+        </label>
+
+        <textarea
+          id="limitacionesCliente"
+          [(ngModel)]="limitacionesCliente"
+          rows="4"
+          placeholder="Lesiones, restricciones o limitaciones..."
+        ></textarea>
+      </div>
+
+      <!-- OBSERVACIONES -->
+
+      <div class="perfil-campo">
+        <label for="observacionesCliente">
+          OBSERVACIONES
+        </label>
+
+        <textarea
+          id="observacionesCliente"
+          [(ngModel)]="observacionesCliente"
+          rows="4"
+          placeholder="Observaciones del coach..."
+        ></textarea>
+      </div>
+
+      <!-- ESTADO -->
+
+      <div class="perfil-campo">
+        <label for="estadoCliente">
+          ESTADO
+        </label>
+
+        <select
+          id="estadoCliente"
+          [(ngModel)]="estadoCliente"
+        >
+          <option value="ACTIVO">
+            Activo
+          </option>
+
+          <option value="INACTIVO">
+            Inactivo
+          </option>
+        </select>
+      </div>
+
+      <!-- ERROR -->
+
+      @if (errorPerfilCliente()) {
+      <div class="perfil-error">
+        {{ errorPerfilCliente() }}
+      </div>
+      }
+
+      <!-- ÉXITO -->
+
+      @if (mensajePerfilCliente()) {
+      <div class="perfil-mensaje">
+        {{ mensajePerfilCliente() }}
+      </div>
+      }
+
+      <!-- GUARDAR -->
+
+      <button
+        type="button"
+        class="save-profile-button"
+        [disabled]="
+                guardandoPerfilCliente() ||
+                procesando()
+              "
+        (click)="guardarPerfilCliente()"
+      >
+        @if (guardandoPerfilCliente()) {
+        Guardando perfil...
+        } @else {
+        Guardar perfil deportivo
+        }
+      </button>
+
+      }
+
+    </section>
+
+    }
+
+    <!-- =================================================
+         CAMBIAR ROL
+         ================================================= -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          GESTIONAR ROL
+        </span>
+
+      <p class="section-description">
+        Asigna el nivel de acceso que tendrá este usuario dentro de JCoach.
+      </p>
+
+      <div class="role-options">
+
+        <!-- CLIENTE -->
+
+        <button
+          type="button"
+          class="role-option"
+          [class.selected]="usuario.rol === 'CLIENTE'"
+          [disabled]="
+              procesando() ||
+              usuario.rol === 'CLIENTE'
+            "
+          (click)="cambiarRol(usuario, 'CLIENTE')"
+        >
+            <span class="role-option-title">
+              Cliente
+            </span>
+
+          <span class="role-option-description">
+              Acceso a sus entrenamientos y reservas.
+            </span>
+        </button>
+
+        <!-- ADMIN -->
+
+        <button
+          type="button"
+          class="role-option"
+          [class.selected]="usuario.rol === 'ADMIN'"
+          [disabled]="
+              procesando() ||
+              usuario.rol === 'ADMIN'
+            "
+          (click)="cambiarRol(usuario, 'ADMIN')"
+        >
+            <span class="role-option-title">
+              Administrador
+            </span>
+
+          <span class="role-option-description">
+              Acceso completo al entorno administrativo.
+            </span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- =================================================
+         ELIMINAR
+         ================================================= -->
+
+    <section class="detail-danger">
+
+        <span class="section-label">
+          ZONA DE PELIGRO
+        </span>
+
+      <p>
+        Eliminar este usuario eliminará su acceso a JCoach.
+        Esta acción no se puede deshacer.
+      </p>
+
+      <button
+        type="button"
+        class="delete-button"
+        [disabled]="procesando()"
+        (click)="eliminarUsuario(usuario)"
+      >
+        @if (procesando()) {
+        Procesando...
+        } @else {
+        Eliminar usuario
+        }
+      </button>
+
+    </section>
+
+  </aside>
+  }
 </section>

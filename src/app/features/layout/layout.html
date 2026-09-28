@@ -1,0 +1,102 @@
+<div class="app-shell">
+  <header class="app-header">
+
+    <!-- =========================
+         LOGO
+         ========================= -->
+
+    <a routerLink="/dashboard" class="brand">
+      <span class="brand-name">
+        <span class="brand-main">JOAQUINBERNABE</span><span class="brand-coach">COACH</span>
+      </span>
+    </a>
+
+    <!-- =========================
+         NAVEGACIÓN
+         ========================= -->
+
+    <nav class="main-nav">
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        INICIO
+      </a>
+
+      @if (esCliente()) {
+
+      <a
+        routerLink="/reservas"
+        routerLinkActive="active"
+      >
+        RESERVAR
+      </a>
+
+      <a
+        routerLink="/mis-reservas"
+        routerLinkActive="active"
+      >
+        MIS RESERVAS
+      </a>
+
+      }
+
+      @if (esAdmin()) {
+
+      <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        ADMINISTRACIÓN
+      </a>
+
+      <a
+        routerLink="/admin/usuarios"
+        routerLinkActive="active"
+      >
+        USUARIOS
+      </a>
+
+      }
+
+      <a
+        routerLink="/perfil-cliente"
+        routerLinkActive="active"
+      >
+        PERFIL
+      </a>
+
+      <a
+        routerLink="/perfil"
+        routerLinkActive="active"
+      >
+        CUENTA
+      </a>
+
+    </nav>
+
+    <!-- =========================
+         CUENTA
+         ========================= -->
+
+    <div class="header-actions">
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="cerrarSesion()"
+      >
+        SALIR
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,20 +1,36 @@
-.perfil {
-  min-height: 100vh;
-  width: 100%;
-
-  box-sizing: border-box;
+.perfil-cliente {
+  min-height: calc(100vh - 76px);
 
   background: #080808;
   color: #fff;
 
-  padding:
-    clamp(1.5rem, 4vw, 3rem)
-    clamp(1.25rem, 7vw, 7rem);
+  box-sizing: border-box;
 }
 
+
+/* =========================================================
+   CONTENEDOR
+   ========================================================= */
+
+.perfil-page {
+  width: min(1100px, calc(100% - 6rem));
+
+  margin: 0 auto;
+
+  padding: 6rem 0 8rem;
+}
+
+
+/* =========================================================
+   CABECERA
+   ========================================================= */
+
 .perfil-header {
-  display: flex;
-  align-items: center;
+  width: 100%;
+}
+
+.perfil-heading {
+  max-width: 850px;
 }
 
 .eyebrow {
@@ -22,359 +38,472 @@
 
   color: #777;
 
-  font-size: clamp(0.65rem, 0.8vw, 0.75rem);
-  letter-spacing: clamp(0.18rem, 0.3vw, 0.3rem);
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  letter-spacing: 0.3rem;
 }
 
-/* =========================
-   CONTENIDO
-   ========================= */
-
-.perfil-content {
-  width: 100%;
-
-  margin-top: clamp(5rem, 10vw, 9rem);
-}
-
-.perfil-intro {
-  width: 100%;
-
-  h1 {
-    margin: clamp(1rem, 2vw, 1.5rem) 0 0;
-
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    font-weight: 500;
-
-    overflow-wrap: break-word;
-  }
-
-  p {
-    margin-top: clamp(1.5rem, 3vw, 2rem);
-
-    color: #888;
-
-    font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-    line-height: 1.6;
-  }
-}
-
-/* =========================
-   DATOS DEL PERFIL
-   ========================= */
-
-.datos {
-  width: 100%;
-
-  margin-top: clamp(3rem, 7vw, 5rem);
-
-  border-top: 1px solid #222;
-}
-
-.dato {
-  display: flex;
-
-  justify-content: space-between;
-  align-items: center;
-
-  width: 100%;
-
-  gap: clamp(1rem, 4vw, 4rem);
-
-  padding: clamp(1.1rem, 2vw, 1.5rem) 0;
-
-  border-bottom: 1px solid #222;
-
-  box-sizing: border-box;
-}
-
-.dato-label {
-  flex-shrink: 0;
-
-  color: #666;
-
-  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
-  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
-}
-
-.dato-valor {
-  min-width: 0;
+.perfil-heading h1 {
+  margin: 1.5rem 0 0;
 
   color: #fff;
 
-  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-size: clamp(3.8rem, 8vw, 6.5rem);
+  font-weight: 500;
+
+  line-height: 0.92;
+
+  letter-spacing: -0.06em;
+}
+
+.perfil-heading p {
+  max-width: 650px;
+
+  margin: 2rem 0 0;
+
+  color: #888;
+
+  font-size: 1rem;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ESTADOS
+   ========================================================= */
+
+.estado-container {
+  margin-top: 5rem;
+
+  padding: 2rem 0;
+
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+
+.estado {
+  color: #666;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  letter-spacing: 0.15rem;
+}
+
+.error {
+  margin: 1.5rem 0 0;
+
+  color: #ff7777;
+
+  font-size: 0.75rem;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   SECCIONES
+   ========================================================= */
+
+.perfil-section {
+  margin-top: 6rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 1.25rem;
+
+  padding-bottom: 1.2rem;
+
+  border-bottom: 1px solid #222;
+}
+
+.section-number {
+  color: #f5c400;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.12rem;
+}
+
+.section-title {
+  color: #666;
+
+  font-size: 0.68rem;
+  font-weight: 600;
+
+  letter-spacing: 0.18rem;
+}
+
+
+/* =========================================================
+   DATOS PERSONALES
+   ========================================================= */
+
+.datos-personales {
+  border-bottom: 1px solid #222;
+}
+
+.dato {
+  min-height: 78px;
+
+  display: grid;
+
+  grid-template-columns: 220px 1fr;
+
+  align-items: center;
+
+  gap: 2rem;
+
+  border-bottom: 1px solid #1d1d1d;
+}
+
+.dato:last-child {
+  border-bottom: none;
+}
+
+.dato-label {
+  color: #555;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.15rem;
+}
+
+.dato strong {
+  color: #fff;
+
+  font-size: 0.95rem;
+  font-weight: 400;
 
   text-align: right;
 
   overflow-wrap: anywhere;
 }
 
-/* =========================
-   BOTÓN EDITAR
-   ========================= */
 
-.acciones {
-  margin-top: clamp(1.5rem, 3vw, 2rem);
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0 2.5rem;
+
+  border-bottom: 1px solid #222;
 }
 
-.editar-button,
-.guardar-button,
-.cancelar-button {
-  min-height: 44px;
+.campo {
+  display: flex;
 
-  padding:
-    clamp(0.75rem, 1.5vw, 0.9rem)
-    clamp(1rem, 2vw, 1.5rem);
+  flex-direction: column;
 
-  border: 1px solid #333;
+  gap: 0.7rem;
+
+  padding: 1.5rem 0;
+
+  border-bottom: 1px solid #1d1d1d;
+}
+
+.campo:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  color: #555;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.15rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 0;
+
+  border: none;
+  border-bottom: 1px solid #333;
+
+  outline: none;
+
+  border-radius: 0;
 
   background: transparent;
+
   color: #fff;
 
   font-family: inherit;
-  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
-  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
+
+  font-size: 0.95rem;
+
+  transition:
+    border-color 0.2s ease;
+}
+
+.campo input,
+.campo select {
+  min-height: 42px;
+}
+
+.campo textarea {
+  min-height: 120px;
+
+  padding-top: 0.5rem;
+
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #444;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-bottom-color: #f5c400;
+}
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.campo select {
+  appearance: none;
+
+  cursor: pointer;
+}
+
+.campo select option {
+  background: #111;
+
+  color: #fff;
+}
+
+
+/* =========================================================
+   INFORMACIÓN DEL COACH
+   ========================================================= */
+
+.informacion-coach {
+  border-bottom: 1px solid #222;
+}
+
+.info-bloque {
+  padding: 1.7rem 0;
+
+  border-bottom: 1px solid #1d1d1d;
+}
+
+.info-bloque:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  display: block;
+
+  margin-bottom: 0.8rem;
+
+  color: #555;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.15rem;
+}
+
+.info-bloque p {
+  max-width: 800px;
+
+  margin: 0;
+
+  color: #888;
+
+  font-size: 0.9rem;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   MENSAJES
+   ========================================================= */
+
+.mensaje {
+  margin: 2rem 0 0;
+
+  color: #f5c400;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  letter-spacing: 0.08rem;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.acciones {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 2rem;
+}
+
+.acciones button {
+  min-height: 46px;
+
+  padding: 0 1.6rem;
+
+  border: 1px solid #fff;
+
+  border-radius: 0;
+
+  background: #fff;
+
+  color: #080808;
+
+  font-family: inherit;
+
+  font-size: 0.65rem;
+  font-weight: 700;
+
+  letter-spacing: 0.14rem;
 
   cursor: pointer;
 
   transition:
     background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.editar-button:hover,
-.guardar-button:hover {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
+.acciones button:hover {
+  border-color: #f5c400;
+
+  background: #f5c400;
+
+  color: #080808;
 }
 
-.cancelar-button {
-  color: #777;
-}
-
-.cancelar-button:hover {
-  border-color: #666;
-  color: #fff;
-}
-
-.editar-button:disabled,
-.guardar-button:disabled,
-.cancelar-button:disabled {
-  opacity: 0.4;
+.acciones button:disabled {
+  opacity: 0.45;
 
   cursor: not-allowed;
 }
 
-/* =========================
-   MENSAJES
-   ========================= */
 
-.estado {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-
-  color: #666;
-
-  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
-  letter-spacing: 0.1rem;
-}
-
-.error {
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-
-  color: #ff6b6b;
-
-  font-size: clamp(0.75rem, 1vw, 0.85rem);
-
-  line-height: 1.5;
-}
-
-.mensaje {
-  margin-top: clamp(1rem, 2vw, 1.5rem);
-
-  color: #777;
-
-  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
-  letter-spacing: 0.08rem;
-}
-
-/* =========================
-   FORMULARIO
-   ========================= */
-
-.formulario {
-  width: 100%;
-
-  margin-top: clamp(3rem, 7vw, 5rem);
-
-  border-top: 1px solid #222;
-}
-
-.campo {
-  display: flex;
-  flex-direction: column;
-
-  gap: 0.7rem;
-
-  width: 100%;
-
-  padding: clamp(1.1rem, 2vw, 1.5rem) 0;
-
-  border-bottom: 1px solid #222;
-
-  box-sizing: border-box;
-}
-
-.campo label {
-  color: #666;
-
-  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
-  letter-spacing: clamp(0.1rem, 0.2vw, 0.15rem);
-}
-
-.campo input {
-  width: 100%;
-
-  min-height: 44px;
-
-  padding: 0.7rem 0;
-
-  box-sizing: border-box;
-
-  border: none;
-  border-bottom: 1px solid #333;
-
-  background: transparent;
-  color: #fff;
-
-  font-family: inherit;
-  font-size: clamp(0.9rem, 1vw, 1rem);
-
-  outline: none;
-
-  transition: border-color 0.2s ease;
-}
-
-.campo input:focus {
-  border-bottom-color: #fff;
-}
-
-/* =========================
-   BOTONES FORMULARIO
-   ========================= */
-
-.acciones-formulario {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 1rem;
-
-  margin-top: clamp(1.5rem, 3vw, 2rem);
-}
-
-/* =========================
+/* =========================================================
    TABLET
-   ========================= */
+   ========================================================= */
 
 @media (max-width: 900px) {
 
-  .perfil {
-    padding:
-      clamp(1.5rem, 5vw, 3rem)
-      clamp(1.5rem, 5vw, 4rem);
+  .perfil-page {
+    width: min(100% - 4rem, 800px);
+
+    padding-top: 5rem;
   }
 
-  .perfil-content {
-    margin-top: clamp(4rem, 9vw, 7rem);
+  .perfil-heading h1 {
+    font-size: clamp(3.8rem, 10vw, 6rem);
   }
 
-  .perfil-intro h1 {
-    font-size: clamp(3.5rem, 11vw, 6rem);
-  }
-}
-
-/* =========================
-   MÓVIL
-   ========================= */
-
-@media (max-width: 600px) {
-
-  .perfil {
-    padding:
-      1.5rem
-      1.25rem;
-  }
-
-  .perfil-content {
+  .perfil-section {
     margin-top: 5rem;
   }
 
-  .perfil-intro h1 {
-    font-size: clamp(3rem, 16vw, 5rem);
+  .dato {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+  .perfil-page {
+    width: calc(100% - 2.5rem);
+
+    padding-top: 4rem;
+    padding-bottom: 5rem;
   }
 
-  .perfil-intro p {
-    max-width: 100%;
+  .perfil-heading h1 {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+  }
+
+  .perfil-heading p {
+    margin-top: 1.5rem;
+  }
+
+  .perfil-section {
+    margin-top: 4rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .campo:nth-last-child(-n + 2) {
+    border-bottom: 1px solid #1d1d1d;
+  }
+
+  .campo:last-child {
+    border-bottom: none;
   }
 
   .dato {
-    flex-direction: column;
+    min-height: auto;
 
-    align-items: flex-start;
+    grid-template-columns: 1fr;
 
     gap: 0.5rem;
+
+    padding: 1.25rem 0;
   }
 
-  .dato-valor {
-    width: 100%;
-
+  .dato strong {
     text-align: left;
   }
 
   .acciones {
+    display: block;
+  }
+
+  .acciones button {
     width: 100%;
-  }
-
-  .editar-button {
-    width: 100%;
-  }
-
-  .acciones-formulario {
-    flex-direction: column;
-
-    width: 100%;
-  }
-
-  .guardar-button,
-  .cancelar-button {
-    width: 100%;
-  }
-}
-
-/* =========================
-   MÓVIL PEQUEÑO
-   ========================= */
-
-@media (max-width: 380px) {
-
-  .perfil {
-    padding:
-      1.25rem
-      1rem;
-  }
-
-  .perfil-content {
-    margin-top: 4rem;
-  }
-
-  .perfil-intro h1 {
-    font-size: 2.8rem;
-  }
-
-  .dato {
-    padding: 1rem 0;
   }
 }

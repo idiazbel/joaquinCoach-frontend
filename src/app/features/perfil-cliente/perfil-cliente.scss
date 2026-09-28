@@ -1,0 +1,699 @@
+/* =========================================================
+   JOAQUINCOACH
+   PERFIL CLIENTE
+   ========================================================= */
+
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+
+/* =========================================================
+   PÁGINA
+   ========================================================= */
+
+.perfil-page {
+  min-height: calc(100vh - 76px);
+
+  background: #080808;
+
+  color: #f2f2f2;
+}
+
+
+.perfil-container {
+  width: min(1120px, calc(100% - 64px));
+
+  margin: 0 auto;
+
+  padding: 78px 0 100px;
+}
+
+
+/* =========================================================
+   CABECERA
+   ========================================================= */
+
+.perfil-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  padding-bottom: 54px;
+
+  border-bottom: 1px solid #202023;
+}
+
+
+.header-copy {
+  max-width: 620px;
+}
+
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 16px;
+
+  color: #f5c400;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.header-copy h1 {
+  margin: 0;
+
+  color: #f5f5f5;
+
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.045em;
+}
+
+
+.header-copy p {
+  margin: 20px 0 0;
+
+  color: #77777d;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   ESTADOS
+   ========================================================= */
+
+.state {
+  min-height: 240px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  color: #77777d;
+
+  font-size: 13px;
+}
+
+
+.loading-state {
+  flex-direction: column;
+}
+
+
+.state-line {
+  width: 90px;
+  height: 1px;
+
+  display: block;
+
+  background: #363639;
+
+  animation: loadingPulse 1.4s ease-in-out infinite;
+}
+
+
+.error-state {
+  justify-content: flex-start;
+
+  margin-top: 32px;
+  padding: 20px;
+
+  border: 1px solid #332020;
+
+  background: #100b0b;
+}
+
+
+.state-mark {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #6b3434;
+
+  color: #df8b8b;
+
+  font-size: 11px;
+}
+
+
+.error-state div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.error-state strong {
+  color: #e9e9ea;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.error-state span {
+  color: #77777d;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+
+.perfil-form {
+  padding-top: 0;
+}
+
+
+/* =========================================================
+   IDENTIDAD
+   ========================================================= */
+
+.profile-intro {
+  display: grid;
+
+  grid-template-columns: 70px 1fr;
+
+  gap: 28px;
+
+  padding: 52px 0 62px;
+
+  border-bottom: 1px solid #202023;
+}
+
+
+.profile-index,
+.section-number {
+  color: #55555a;
+
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.12em;
+}
+
+
+.profile-identity {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.profile-role {
+  margin-bottom: 12px;
+
+  color: #77777d;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+
+.profile-identity h2 {
+  margin: 0;
+
+  color: #f3f3f4;
+
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.035em;
+}
+
+
+.profile-email {
+  margin-top: 12px;
+
+  color: #6e6e73;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   SECCIONES
+   ========================================================= */
+
+.profile-section {
+  padding: 58px 0 64px;
+
+  border-bottom: 1px solid #202023;
+}
+
+
+.section-heading {
+  display: grid;
+
+  grid-template-columns: 70px 1fr;
+
+  gap: 28px;
+
+  margin-bottom: 42px;
+}
+
+
+.section-heading > div {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.section-eyebrow {
+  margin-bottom: 9px;
+
+  color: #66666b;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+
+.section-heading h3 {
+  margin: 0;
+
+  color: #e8e8e9;
+
+  font-size: 22px;
+  font-weight: 400;
+
+  letter-spacing: -0.02em;
+}
+
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.fields-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 48px;
+  row-gap: 38px;
+
+  padding-left: 98px;
+}
+
+
+.field {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+
+.field label {
+  margin-bottom: 11px;
+
+  color: #6d6d72;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+.field input,
+.field textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 13px 0;
+
+  border: 0;
+  border-bottom: 1px solid #303034;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #eeeeef;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  border-radius: 0;
+
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #444449;
+}
+
+
+.field input:hover,
+.field textarea:hover {
+  border-bottom-color: #45454a;
+}
+
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: #eeeeef;
+}
+
+
+.field textarea {
+  min-height: 86px;
+
+  resize: vertical;
+}
+
+
+.field input[type='date'] {
+  color-scheme: dark;
+}
+
+
+.field input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.45;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PIE
+   ========================================================= */
+
+.profile-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 32px;
+
+  padding: 36px 0 0 98px;
+}
+
+
+.save-status {
+  min-height: 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #5f5f64;
+
+  font-size: 12px;
+}
+
+
+.success-mark {
+  color: #a8d6ad;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   BOTÓN GUARDAR
+   ========================================================= */
+
+.save-button {
+  min-width: 190px;
+  min-height: 48px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  padding: 0 20px;
+
+  border: 1px solid #dedede;
+
+  background: #eeeeee;
+
+  color: #080808;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+
+.save-button:hover:not(:disabled) {
+  border-color: #ffffff;
+
+  background: #ffffff;
+}
+
+
+.save-button:active:not(:disabled) {
+  background: #d7d7d7;
+}
+
+
+.save-button:disabled {
+  opacity: 0.45;
+
+  cursor: wait;
+}
+
+
+.button-arrow {
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+
+@keyframes loadingPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+
+    transform: scaleX(0.65);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scaleX(1);
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .perfil-container {
+    width: min(100% - 40px, 680px);
+
+    padding-top: 56px;
+  }
+
+
+  .profile-intro {
+    grid-template-columns: 42px 1fr;
+
+    gap: 18px;
+  }
+
+
+  .section-heading {
+    grid-template-columns: 42px 1fr;
+
+    gap: 18px;
+  }
+
+
+  .fields-grid {
+    padding-left: 60px;
+
+    grid-template-columns: 1fr;
+
+    row-gap: 32px;
+  }
+
+
+  .field-full {
+    grid-column: auto;
+  }
+
+
+  .profile-footer {
+    padding-left: 60px;
+  }
+
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+  .perfil-container {
+    width: calc(100% - 32px);
+
+    padding: 42px 0 64px;
+  }
+
+
+  .perfil-header {
+    padding-bottom: 38px;
+  }
+
+
+  .header-copy h1 {
+    font-size: 42px;
+  }
+
+
+  .header-copy p {
+    font-size: 13px;
+  }
+
+
+  .profile-intro {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+
+    padding: 40px 0 46px;
+  }
+
+
+  .profile-index {
+    margin-bottom: 2px;
+  }
+
+
+  .profile-identity h2 {
+    font-size: 31px;
+  }
+
+
+  .profile-section {
+    padding: 44px 0 48px;
+  }
+
+
+  .section-heading {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 34px;
+  }
+
+
+  .section-number {
+    display: none;
+  }
+
+
+  .fields-grid {
+    padding-left: 0;
+  }
+
+
+  .profile-footer {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    padding-left: 0;
+
+    gap: 24px;
+  }
+
+
+  .save-status {
+    order: 2;
+  }
+
+
+  .save-button {
+    width: 100%;
+  }
+
+}

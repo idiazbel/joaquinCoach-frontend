@@ -1,0 +1,321 @@
+<main class="perfil-page">
+
+  <section class="perfil-container">
+    <!-- =========================================
+         CABECERA
+         ========================================= -->
+
+    <header class="perfil-header">
+
+      <div class="header-copy">
+
+    <span class="eyebrow">
+      JOAQUINCOACH
+    </span>
+
+        <h1>
+          Mi perfil
+        </h1>
+
+        <p>
+          Tu información personal y deportiva.
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- =========================================
+         CARGANDO
+         ========================================= -->
+
+    @if (cargando()) {
+
+    <section class="state loading-state">
+
+      <span class="state-line"></span>
+
+      <span>
+      Cargando perfil...
+    </span>
+
+    </section>
+
+    }
+
+
+    <!-- =========================================
+         ERROR
+         ========================================= -->
+
+    @if (!cargando() && error()) {
+
+    <section class="state error-state">
+
+    <span class="state-mark">
+      !
+    </span>
+
+      <div>
+
+        <strong>
+          No se ha podido cargar el perfil
+        </strong>
+
+        <span>
+        {{ error() }}
+      </span>
+
+      </div>
+
+    </section>
+
+    }
+
+
+    <!-- =========================================
+         PERFIL
+         ========================================= -->
+
+    @if (!cargando() && perfil()) {
+
+    <form
+      class="perfil-form"
+      (ngSubmit)="guardar()"
+    >
+
+      <!-- =====================================
+           IDENTIDAD
+           ===================================== -->
+
+      <section class="profile-intro">
+
+        <div class="profile-index">
+          01
+        </div>
+
+        <div class="profile-identity">
+
+        <span class="profile-role">
+          CLIENTE
+        </span>
+
+          <h2>
+            {{ perfil()!.nombre }}
+            {{ perfil()!.apellidos }}
+          </h2>
+
+          <span class="profile-email">
+          {{ perfil()!.email }}
+        </span>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           DATOS PERSONALES
+           ===================================== -->
+
+      <section class="profile-section">
+
+        <div class="section-heading">
+
+        <span class="section-number">
+          02
+        </span>
+
+          <div>
+
+          <span class="section-eyebrow">
+            INFORMACIÓN
+          </span>
+
+            <h3>
+              Datos personales
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="fields-grid">
+
+          <div class="field">
+
+            <label for="fechaNacimiento">
+              Fecha de nacimiento
+            </label>
+
+            <input
+              id="fechaNacimiento"
+              type="date"
+              name="fechaNacimiento"
+              [(ngModel)]="fechaNacimiento"
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           PERFIL DEPORTIVO
+           ===================================== -->
+
+      <section class="profile-section">
+
+        <div class="section-heading">
+
+        <span class="section-number">
+          03
+        </span>
+
+          <div>
+
+          <span class="section-eyebrow">
+            ENTRENAMIENTO
+          </span>
+
+            <h3>
+              Perfil deportivo
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="fields-grid">
+
+          <!-- OBJETIVO -->
+
+          <div class="field">
+
+            <label for="objetivo">
+              Objetivo
+            </label>
+
+            <input
+              id="objetivo"
+              type="text"
+              name="objetivo"
+              placeholder="Ej. Ganar masa muscular"
+              [(ngModel)]="objetivo"
+            />
+
+          </div>
+
+
+          <!-- NIVEL -->
+
+          <div class="field">
+
+            <label for="nivel">
+              Nivel
+            </label>
+
+            <input
+              id="nivel"
+              type="text"
+              name="nivel"
+              placeholder="Ej. Intermedio"
+              [(ngModel)]="nivel"
+            />
+
+          </div>
+
+
+          <!-- EXPERIENCIA -->
+
+          <div class="field field-full">
+
+            <label for="experiencia">
+              Experiencia deportiva
+            </label>
+
+            <textarea
+              id="experiencia"
+              name="experiencia"
+              rows="5"
+              placeholder="Cuéntanos brevemente tu experiencia deportiva..."
+              [(ngModel)]="experiencia"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           PIE
+           ===================================== -->
+
+      <footer class="profile-footer">
+
+        <div class="save-status">
+
+          @if (mensaje()) {
+
+          <span class="success-mark">
+            ✓
+          </span>
+
+          <span>
+            {{ mensaje() }}
+          </span>
+
+          } @else {
+
+          <span>
+            Mantén tu información actualizada.
+          </span>
+
+          }
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="guardando()"
+        >
+
+          @if (guardando()) {
+
+          <span>
+            Guardando...
+          </span>
+
+          } @else {
+
+          <span>
+            Guardar cambios
+          </span>
+
+          <span class="button-arrow">
+            →
+          </span>
+
+          }
+
+        </button>
+
+      </footer>
+
+    </form>
+
+    }
+
+
+  </section>
+
+</main>

@@ -1,190 +1,186 @@
 <main class="perfil">
+  <section class="perfil-page">
+    <!-- =====================================================
+         CABECERA
+         ===================================================== -->
 
-  <header class="perfil-header">
-    <span class="eyebrow">
-      JOAQUINCOACH
-    </span>
-  </header>
+    <header class="perfil-header">
+      <div class="perfil-heading">
+        <span class="eyebrow"> CUENTA </span>
 
-  <section class="perfil-content">
+        <h1>Tus datos.</h1>
 
-    <div class="perfil-intro">
+        <p>Información de tu cuenta en JoaquinCoach.</p>
+      </div>
+    </header>
 
-      <span class="eyebrow">
-        MI PERFIL
-      </span>
-
-      <h1>
-        Tus datos.
-      </h1>
-
-      <p>
-        Información de tu cuenta en JoaquinCoach.
-      </p>
-
-    </div>
+    <!-- =====================================================
+         CARGANDO
+         ===================================================== -->
 
     @if (cargando()) {
-
-    <p class="estado">
-      CARGANDO...
-    </p>
-
-    } @else if (error() && !usuario()) {
-
-    <p class="error">
-      {{ error() }}
-    </p>
-
-    } @else if (usuario()) {
-
-    @if (!editando()) {
-
-    <section class="datos">
-
-      <div class="dato">
-        <span class="dato-label">NOMBRE</span>
-        <span class="dato-valor">
-              {{ usuario()!.nombre }}
-            </span>
-      </div>
-
-      <div class="dato">
-        <span class="dato-label">APELLIDOS</span>
-        <span class="dato-valor">
-              {{ usuario()!.apellidos }}
-            </span>
-      </div>
-
-      <div class="dato">
-        <span class="dato-label">EMAIL</span>
-        <span class="dato-valor">
-              {{ usuario()!.email }}
-            </span>
-      </div>
-
-      <div class="dato">
-        <span class="dato-label">TIPO DE CUENTA</span>
-        <span class="dato-valor">
-              {{ usuario()!.rol }}
-            </span>
-      </div>
-
-      <div class="dato">
-        <span class="dato-label">MIEMBRO DESDE</span>
-        <span class="dato-valor">
-              {{ usuario()!.fechaCreacion | date:'dd/MM/yyyy' }}
-            </span>
-      </div>
-
-    </section>
-
-    <div class="acciones">
-
-      <button
-        type="button"
-        class="editar-button"
-        (click)="activarEdicion()"
-      >
-        EDITAR PERFIL
-      </button>
-
-    </div>
-
-    @if (mensaje()) {
-
-    <p class="mensaje">
-      {{ mensaje() }}
-    </p>
-
+      <section class="estado-container">
+        <span class="estado"> CARGANDO... </span>
+      </section>
     }
 
-    } @else {
+    <!-- =====================================================
+         ERROR
+         ===================================================== -->
 
-    <section class="formulario">
+    @else if (error() && !usuario()) {
+      <section class="estado-container">
+        <p class="error">
+          {{ error() }}
+        </p>
+      </section>
+    }
 
-      <div class="campo">
+    <!-- =====================================================
+         USUARIO
+         ===================================================== -->
 
-        <label for="nombre">
-          NOMBRE
-        </label>
+    @else if (usuario()) {
+      @if (!editando()) {
+        <!-- =================================================
+         INFORMACIÓN
+         ================================================= -->
 
-        <input
-          id="nombre"
-          type="text"
-          [(ngModel)]="nombre"
-          autocomplete="given-name"
-        />
+        <section class="datos-section">
+          <div class="section-heading">
+            <span class="section-number"> 01 </span>
 
-      </div>
+            <span class="section-title"> INFORMACIÓN PERSONAL </span>
+          </div>
 
-      <div class="campo">
+          <div class="datos">
+            <div class="dato">
+              <span class="dato-label"> NOMBRE </span>
 
-        <label for="apellidos">
-          APELLIDOS
-        </label>
+              <span class="dato-valor">
+                {{ usuario()!.nombre }}
+              </span>
+            </div>
 
-        <input
-          id="apellidos"
-          type="text"
-          [(ngModel)]="apellidos"
-          autocomplete="family-name"
-        />
+            <div class="dato">
+              <span class="dato-label"> APELLIDOS </span>
 
-      </div>
+              <span class="dato-valor">
+                {{ usuario()!.apellidos }}
+              </span>
+            </div>
 
-      <div class="campo">
+            <div class="dato">
+              <span class="dato-label"> EMAIL </span>
 
-        <label for="email">
-          EMAIL
-        </label>
+              <span class="dato-valor">
+                {{ usuario()!.email }}
+              </span>
+            </div>
 
-        <input
-          id="email"
-          type="email"
-          [(ngModel)]="email"
-          autocomplete="email"
-        />
+            <div class="dato">
+              <span class="dato-label"> TIPO DE CUENTA </span>
 
-      </div>
+              <span class="dato-valor rol">
+                {{ usuario()!.rol }}
+              </span>
+            </div>
 
-      @if (error()) {
+            <div class="dato">
+              <span class="dato-label"> MIEMBRO DESDE </span>
 
-      <p class="error">
-        {{ error() }}
-      </p>
+              <span class="dato-valor">
+                {{ usuario()!.fechaCreacion | date: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </div>
+        </section>
 
+        <!-- =================================================
+         ACCIONES
+         ================================================= -->
+
+        <section class="acciones">
+          <button type="button" class="editar-button" (click)="activarEdicion()">
+            EDITAR DATOS
+          </button>
+        </section>
+
+        <!-- =================================================
+         MENSAJE
+         ================================================= -->
+
+        @if (mensaje()) {
+          <p class="mensaje">
+            {{ mensaje() }}
+          </p>
+        }
       }
 
-      <div class="acciones-formulario">
+      <!-- =====================================================
+         EDICIÓN
+         ===================================================== -->
 
-        <button
-          type="button"
-          class="guardar-button"
-          [disabled]="guardando()"
-          (click)="guardarCambios()"
-        >
-          {{ guardando() ? 'GUARDANDO...' : 'GUARDAR CAMBIOS' }}
-        </button>
+      @else {
+        <section class="datos-section">
+          <div class="section-heading">
+            <span class="section-number"> 01 </span>
 
-        <button
-          type="button"
-          class="cancelar-button"
-          [disabled]="guardando()"
-          (click)="cancelarEdicion()"
-        >
-          CANCELAR
-        </button>
+            <span class="section-title"> EDITAR INFORMACIÓN </span>
+          </div>
 
-      </div>
+          <section class="formulario">
+            <div class="campo">
+              <label for="nombre"> NOMBRE </label>
 
-    </section>
+              <input id="nombre" type="text" [(ngModel)]="nombre" autocomplete="given-name" />
+            </div>
 
+            <div class="campo">
+              <label for="apellidos"> APELLIDOS </label>
+
+              <input
+                id="apellidos"
+                type="text"
+                [(ngModel)]="apellidos"
+                autocomplete="family-name"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="email"> EMAIL </label>
+
+              <input id="email" type="email" [(ngModel)]="email" autocomplete="email" />
+            </div>
+
+            @if (error()) {
+              <p class="error">
+                {{ error() }}
+              </p>
+            }
+
+            <div class="acciones-formulario">
+              <button
+                type="button"
+                class="guardar-button"
+                [disabled]="guardando()"
+                (click)="guardarCambios()"
+              >
+                {{ guardando() ? 'GUARDANDO...' : 'GUARDAR CAMBIOS' }}
+              </button>
+
+              <button
+                type="button"
+                class="cancelar-button"
+                [disabled]="guardando()"
+                (click)="cancelarEdicion()"
+              >
+                CANCELAR
+              </button>
+            </div>
+          </section>
+        </section>
+      }
     }
-
-    }
-
   </section>
-
 </main>
-

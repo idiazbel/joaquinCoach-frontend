@@ -1,0 +1,525 @@
+<section class="servicios-page">
+
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
+
+  <section class="servicios-hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        ENTRENAMIENTO INDIVIDUALIZADO
+      </span>
+
+      <h1>
+        SERVICIOS
+      </h1>
+
+      <div class="gold-line"></div>
+
+      <p class="hero-description">
+        Entrenamiento individualizado para ayudarte
+        a mejorar tu salud, recuperarte de lesiones
+        o alcanzar tu máximo rendimiento.
+      </p>
+
+    </div>
+
+
+    <!-- =================================================
+         ÁREAS DE TRABAJO
+         ================================================= -->
+
+    <div class="beneficios">
+
+      <article class="beneficio">
+
+        <div class="beneficio-icon">
+          ♡
+        </div>
+
+        <div>
+          <h3>SALUD</h3>
+
+          <p>
+            Mejora tu bienestar
+            y calidad de vida.
+          </p>
+        </div>
+
+      </article>
+
+
+      <article class="beneficio">
+
+        <div class="beneficio-icon">
+          ＋
+        </div>
+
+        <div>
+          <h3>READAPTACIÓN</h3>
+
+          <p>
+            Recupera tu movilidad
+            y vuelve más fuerte.
+          </p>
+        </div>
+
+      </article>
+
+
+      <article class="beneficio">
+
+        <div class="beneficio-icon">
+          ↗
+        </div>
+
+        <div>
+          <h3>RENDIMIENTO</h3>
+
+          <p>
+            Supera tus límites
+            y alcanza tus objetivos.
+          </p>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SELECTOR ONLINE / PRESENCIAL
+       ===================================================== -->
+
+  <div class="modalidad-selector">
+
+    <button
+      type="button"
+      class="modalidad-button"
+      [class.active]="modalidadSeleccionada === 'online'"
+      (click)="seleccionarModalidad('online')">
+
+      <span class="modalidad-icon">
+        ◉
+      </span>
+
+      <span>
+        ONLINE
+      </span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="modalidad-button"
+      [class.active]="modalidadSeleccionada === 'presencial'"
+      (click)="seleccionarModalidad('presencial')">
+
+      <span class="modalidad-icon">
+        ⌖
+      </span>
+
+      <span>
+        PRESENCIAL
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       ONLINE
+       ===================================================== -->
+
+  @if (modalidadSeleccionada === 'online') {
+
+  <section class="servicio-section">
+
+    <div class="section-heading">
+
+      <span class="section-marker"></span>
+
+      <div>
+
+          <span class="section-eyebrow">
+            MODALIDAD
+          </span>
+
+        <h2>
+          ONLINE
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <p class="section-description">
+      Servicio online de entrenamiento individualizado
+      para personas que buscan mejorar su salud,
+      realizar una readaptación de lesiones o dolor,
+      y mejorar su rendimiento.
+    </p>
+
+
+    <!-- =================================================
+         TARIFAS
+         ================================================= -->
+
+    <div class="section-heading tarifas-heading">
+
+      <span class="section-marker"></span>
+
+      <div>
+
+          <span class="section-eyebrow">
+            INVERSIÓN
+          </span>
+
+        <h2>
+          TARIFAS ONLINE
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <div class="tarifas-grid">
+
+      <!-- MENSUAL -->
+
+      <article class="tarifa-card">
+
+        <div class="tarifa-icon">
+          ◫
+        </div>
+
+        <span class="tarifa-type">
+            MENSUAL
+          </span>
+
+        <p>
+          Entrenamiento individualizado
+          con seguimiento semanal.
+        </p>
+
+        <div class="precio">
+          100<span>€</span>
+        </div>
+
+        <button
+          type="button"
+          class="tarifa-button"
+          (click)="abrirWhatsApp()">
+
+          CONTRATAR
+
+        </button>
+
+      </article>
+
+
+      <!-- TRIMESTRAL -->
+
+      <article class="tarifa-card">
+
+        <div class="tarifa-icon">
+          ◫◫◫
+        </div>
+
+        <span class="tarifa-type">
+            TRIMESTRAL
+          </span>
+
+        <p>
+          Entrenamiento individualizado
+          con seguimiento semanal.
+        </p>
+
+        <div class="precio">
+          270<span>€</span>
+        </div>
+
+        <button
+          type="button"
+          class="tarifa-button"
+          (click)="abrirWhatsApp()">
+
+          CONTRATAR
+
+        </button>
+
+      </article>
+
+
+      <!-- MENSUAL + VIDEOLLAMADA -->
+
+      <article class="tarifa-card destacada">
+
+        <div class="tarifa-icon">
+          ▣
+        </div>
+
+        <span class="tarifa-type">
+            MENSUAL + VIDEOLLAMADA
+          </span>
+
+        <p>
+          Entrenamiento individualizado con seguimiento semanal, ademas
+          de una videollamada mensual para
+          realizar el entrenamiento con
+          supervisión.
+        </p>
+
+        <div class="precio">
+          130<span>€</span>
+        </div>
+
+        <button
+          type="button"
+          class="tarifa-button"
+          (click)="abrirWhatsApp()">
+
+          CONTRATAR
+
+        </button>
+
+      </article>
+
+
+      <!-- TRIMESTRAL + VIDEOLLAMADA -->
+
+      <article class="tarifa-card">
+
+        <div class="tarifa-icon">
+          ▣▣▣
+        </div>
+
+        <span class="tarifa-type">
+            TRIMESTRAL + VIDEOLLAMADA
+          </span>
+
+        <p>
+          Una videollamada mensual para
+          realizar el entrenamiento con
+          supervisión.
+        </p>
+
+        <div class="precio">
+          350<span>€</span>
+        </div>
+
+        <button
+          type="button"
+          class="tarifa-button"
+          (click)="abrirWhatsApp()">
+
+          CONTRATAR
+
+        </button>
+
+      </article>
+
+
+      <!-- VALORACIÓN INICIAL -->
+
+      <article class="tarifa-card">
+
+        <div class="tarifa-icon">
+          ▱
+        </div>
+
+        <span class="tarifa-type">
+            VALORACIÓN INICIAL ONLINE
+          </span>
+
+        <p>
+          Incluye videollamada donde se
+          realizará entrevista personal
+          y test globales.
+        </p>
+
+        <div class="precio">
+          30<span>€</span>
+        </div>
+
+        <button
+          type="button"
+          class="tarifa-button"
+          (click)="abrirWhatsApp()">
+
+          CONTRATAR
+
+        </button>
+
+      </article>
+
+    </div>
+
+
+    <!-- =================================================
+         WHATSAPP
+         ================================================= -->
+
+    <section class="contacto-servicios">
+
+      <div class="contacto-content">
+
+          <span class="contacto-eyebrow">
+            ¿TIENES ALGUNA DUDA?
+          </span>
+
+        <h3>
+          Hablemos.
+        </h3>
+
+        <p>
+          Si quieres saber qué servicio se adapta mejor
+          a ti, escríbeme directamente por WhatsApp.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="whatsapp-button"
+        (click)="abrirWhatsApp()">
+
+          <span class="whatsapp-icon">
+            ◉
+          </span>
+
+        <span>
+            HABLAR POR WHATSAPP
+          </span>
+
+      </button>
+
+    </section>
+
+  </section>
+
+  }
+
+
+  <!-- =====================================================
+       PRESENCIAL
+       ===================================================== -->
+
+  @if (modalidadSeleccionada === 'presencial') {
+
+  <section class="presencial-section">
+
+      <span class="section-eyebrow">
+        ENTRENAMIENTO PRESENCIAL
+      </span>
+
+    <h2>
+      PRESENCIAL
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Para conocer la disponibilidad y las condiciones
+      del entrenamiento presencial, puedes consultar
+      directamente el centro donde actualmente trabajo.
+    </p>
+
+
+    <button
+      type="button"
+      class="presencial-button"
+      (click)="abrirPresencial()">
+
+        <span>
+          VER ENTRENAMIENTO PRESENCIAL
+        </span>
+
+      <span class="arrow">
+          ↗
+        </span>
+
+    </button>
+
+
+    <!-- CONTACTO PRESENCIAL -->
+
+    <div class="presencial-contacto">
+
+      <div>
+
+          <span class="contacto-eyebrow">
+            ¿TIENES ALGUNA DUDA?
+          </span>
+
+        <h3>
+          Escríbeme directamente.
+        </h3>
+
+        <p>
+          Estaré encantado de ayudarte y resolver
+          cualquier pregunta sobre el entrenamiento.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="whatsapp-button"
+        (click)="abrirWhatsApp()">
+
+          <span class="whatsapp-icon">
+            ◉
+          </span>
+
+        <span>
+            WHATSAPP
+          </span>
+
+      </button>
+
+    </div>
+
+  </section>
+
+  }
+
+
+  <!-- =====================================================
+       CIERRE
+       ===================================================== -->
+
+  <section class="servicios-footer">
+
+    <div class="footer-icon">
+      ◎
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div>
+
+      <span>
+        TU OBJETIVO, MI COMPROMISO
+      </span>
+
+      <p>
+        Entrenamiento real. Seguimiento constante.
+        Resultados medibles.
+      </p>
+
+    </div>
+
+  </section>
+
+</section>

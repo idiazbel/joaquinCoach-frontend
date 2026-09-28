@@ -1,0 +1,294 @@
+.app-shell {
+  min-height: 100vh;
+
+  background: #080808;
+  color: #fff;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.app-header {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 3rem;
+
+  border-bottom: 1px solid #1d1d1d;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MARCA
+   ========================================================= */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+
+  color: #fff;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+}
+
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+
+  line-height: 1;
+}
+
+.brand-main {
+  color: #f5c400;
+
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  letter-spacing: 0.23rem;
+}
+
+.brand-coach {
+  margin-left: 0.12rem;
+
+  color: #fff;
+
+  font-size: 0.70rem;
+  font-weight: 600;
+
+  letter-spacing: 0.25rem;
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+
+  gap: 2rem;
+
+  a {
+    position: relative;
+
+    color: #666;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12rem;
+
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease;
+
+    &::after {
+      content: '';
+
+      position: absolute;
+
+      left: 0;
+      right: 0;
+      bottom: -0.65rem;
+
+      height: 1px;
+
+      background: #f5c400;
+
+      transform: scaleX(0);
+
+      transform-origin: center;
+
+      transition:
+        transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #fff;
+    }
+
+    &.active {
+      color: #fff;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+
+/* =========================================================
+   SALIR
+   ========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.logout-button {
+  padding: 0.7rem 1rem;
+
+  background: transparent;
+
+  border: 1px solid #292929;
+
+  color: #777;
+
+  font-family: inherit;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.12rem;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  &:hover {
+    color: #fff;
+
+    border-color: #555;
+
+    background: #111;
+  }
+}
+
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+.app-content {
+  min-height: calc(100vh - 76px);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .app-header {
+    padding: 0 2rem;
+  }
+
+  .main-nav {
+    gap: 1.3rem;
+  }
+
+  .brand-main {
+    font-size: 0.76rem;
+  }
+
+  .brand-coach {
+    font-size: 0.66rem;
+  }
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .app-header {
+    min-height: auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 1.5rem;
+
+    padding: 1.5rem;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    display: flex;
+
+    overflow-x: auto;
+
+    padding-bottom: 0.5rem;
+
+    gap: 1.5rem;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      flex-shrink: 0;
+
+      white-space: nowrap;
+    }
+  }
+
+  .header-actions {
+    justify-self: end;
+  }
+
+  .logout-button {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .app-content {
+    min-height: calc(100vh - 150px);
+  }
+}
+
+
+/* =========================================================
+   MÓVIL PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .brand-main {
+    font-size: 0.68rem;
+
+    letter-spacing: 0.16rem;
+  }
+
+  .brand-coach {
+    font-size: 0.58rem;
+
+    letter-spacing: 0.18rem;
+  }
+
+  .main-nav {
+    gap: 1.2rem;
+  }
+
+  .main-nav a {
+    font-size: 0.62rem;
+  }
+}

@@ -1,17 +1,18 @@
 .dashboard {
-  min-height: 100vh;
+  min-height: calc(100vh - 76px);
 
   background: #080808;
   color: #fff;
 
   padding: 3rem 6rem;
+
   box-sizing: border-box;
 }
 
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.hero {
+  max-width: 900px;
+
+  margin: 7rem auto 0;
 }
 
 .eyebrow {
@@ -23,63 +24,14 @@
   letter-spacing: 0.3rem;
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.icon-button {
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: transparent;
-  border: 1px solid transparent;
-
-  color: #666;
-
-  cursor: pointer;
-  text-decoration: none;
-
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-
-  svg {
-    width: 18px;
-    height: 18px;
-
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  &:hover {
-    color: #fff;
-    border-color: #2b2b2b;
-    background: #111;
-  }
-}
-
-.hero {
-  max-width: 900px;
-
-  margin: 8rem auto 0;
-}
-
 .hero h1 {
-  margin: 0;
+  margin: 1.5rem 0 0;
 
   font-size: clamp(3rem, 8vw, 7rem);
   line-height: 0.95;
+
   letter-spacing: -0.06em;
+
   font-weight: 500;
 }
 
@@ -92,7 +44,9 @@
 }
 
 
-/* PRÓXIMA RESERVA */
+/* =========================================================
+   PRÓXIMA RESERVA
+   ========================================================= */
 
 .proxima-reserva {
   margin-top: 4rem;
@@ -105,6 +59,7 @@
 
 .reserva-header {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
@@ -116,12 +71,15 @@
 
   font-size: 0.7rem;
   font-weight: 600;
+
   letter-spacing: 0.15rem;
 }
 
 .reserva-contenido {
   display: flex;
+
   flex-direction: column;
+
   gap: 0.5rem;
 }
 
@@ -129,6 +87,7 @@
   color: #aaa;
 
   font-size: 1rem;
+
   text-transform: capitalize;
 }
 
@@ -136,6 +95,7 @@
   color: #fff;
 
   font-size: 2rem;
+
   letter-spacing: -0.03em;
 }
 
@@ -148,6 +108,7 @@
 
   font-size: 0.7rem;
   font-weight: 600;
+
   letter-spacing: 0.12rem;
 
   text-decoration: none;
@@ -163,11 +124,14 @@
   color: #555;
 
   font-size: 0.7rem;
+
   letter-spacing: 0.15rem;
 }
 
 
-/* SIN RESERVA */
+/* =========================================================
+   SIN RESERVA
+   ========================================================= */
 
 .sin-reserva {
   margin-top: 4rem;
@@ -187,10 +151,15 @@
 }
 
 
-/* ACCIONES */
+/* =========================================================
+   ACCIONES
+   ========================================================= */
 
 .acciones {
   display: flex;
+
+  flex-wrap: wrap;
+
   gap: 1rem;
 
   margin-top: 3rem;
@@ -203,6 +172,7 @@
 
   font-size: 0.8rem;
   font-weight: 600;
+
   letter-spacing: 0.12rem;
 
   text-decoration: none;
@@ -216,29 +186,36 @@
 
 .accion.principal {
   background: #fff;
+
   color: #080808;
 
   &:hover {
     background: #ddd;
+
     transform: translateY(-2px);
   }
 }
 
 .accion.secundaria {
   background: transparent;
+
   border: 1px solid #2b2b2b;
 
   color: #888;
 
   &:hover {
     color: #fff;
+
     border-color: #777;
+
     background: #111;
   }
 }
 
 
-/* RESPONSIVE */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 700px) {
 
@@ -247,7 +224,7 @@
   }
 
   .hero {
-    margin-top: 6rem;
+    margin-top: 4rem;
   }
 
   .proxima-reserva,
@@ -261,9 +238,9 @@
 
   .accion {
     width: 100%;
+
     box-sizing: border-box;
 
     text-align: center;
   }
-
 }

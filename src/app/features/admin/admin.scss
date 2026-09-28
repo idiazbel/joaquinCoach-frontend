@@ -1037,6 +1037,67 @@
   }
 }
 
+/* =========================
+   NAVEGACIÓN ADMIN
+   ========================= */
+.admin-navigation {
+  max-width: 1400px;
+  margin: -18px auto 32px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-navigation a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #29292c;
+  border-radius: 10px;
+
+  background: #151517;
+
+  color: #85858a;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.admin-navigation a:hover {
+  background: #1b1b1d;
+  border-color: #3a3a3e;
+  color: #f0f0f1;
+
+  transform: translateY(-1px);
+}
+
+.admin-navigation a.active {
+  background: #242426;
+  border-color: #3a3a3e;
+
+  color: #f5f5f5;
+}
 
 /* =========================
    RESPONSIVE — TABLET
@@ -1143,5 +1204,13 @@
     width: 100%;
 
     padding: 28px 22px;
+  }
+  .admin-navigation {
+    margin-top: -10px;
+    margin-bottom: 26px;
+  }
+
+  .admin-navigation a {
+    flex: 1;
   }
 }

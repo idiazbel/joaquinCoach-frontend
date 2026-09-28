@@ -5,94 +5,84 @@
        ========================= -->
 
   <header class="agenda-header">
-
     <div>
+      <span class="eyebrow">ADMINISTRACIÓN</span>
 
-      <span class="eyebrow">
-        ADMINISTRACIÓN
-      </span>
-
-      <h1>
-        Agenda
-      </h1>
+      <h1>Agenda</h1>
 
       <p>
         Consulta y supervisa las sesiones del entrenador.
       </p>
-
     </div>
-
   </header>
 
 
   <!-- =========================
-       NAVEGACIÓN
+       NAVEGACIÓN ADMIN
        ========================= -->
 
-  <section class="agenda-navigation">
+  <nav class="admin-navigation">
+    <a
+      routerLink="/admin"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Reservas
+    </a>
+
+    <a
+      routerLink="/admin/agenda"
+      routerLinkActive="active"
+    >
+      Agenda
+    </a>
+  </nav>
+
+
+  <!-- =========================
+       CONTROL DE FECHA
+       ========================= -->
+
+  <section class="agenda-toolbar">
 
     <button
       type="button"
-      class="nav-day-button"
-      (click)="diaAnterior()"
+      class="day-button"
       aria-label="Día anterior"
+      (click)="diaAnterior()"
     >
       ‹
     </button>
 
-
-    <div class="current-date">
-
-      <span class="date-label">
-        AGENDA DEL DÍA
-      </span>
-
-      <h2>
+    <div class="current-day">
+      <span class="current-day-label">
         {{ formatearFecha(fechaSeleccionada()) }}
-      </h2>
-
+      </span>
     </div>
-
 
     <button
       type="button"
-      class="nav-day-button"
-      (click)="diaSiguiente()"
+      class="day-button"
       aria-label="Día siguiente"
+      (click)="diaSiguiente()"
     >
       ›
     </button>
 
-  </section>
-
-
-  <!-- =========================
-       CONTROLES
-       ========================= -->
-
-  <section class="agenda-controls">
-
-    <button
-      type="button"
-      class="today-button"
-      (click)="irAHoy()"
-    >
-      Hoy
-    </button>
-
-
-    <div class="date-picker">
-
-      <span>
-        Seleccionar fecha
-      </span>
+    <div class="date-controls">
+      <button
+        type="button"
+        class="today-button"
+        (click)="irAHoy()"
+      >
+        Hoy
+      </button>
 
       <input
         type="date"
         [value]="fechaSeleccionada()"
         (change)="cambiarFecha($event)"
       />
-
     </div>
 
   </section>
@@ -102,60 +92,70 @@
        ESTADÍSTICAS
        ========================= -->
 
-  <section class="agenda-stats">
+  <section class="stats">
 
-    <article class="agenda-stat">
-
-      <span>
-        Sesiones
-      </span>
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Sesiones</span>
+        <span class="stat-index">01</span>
+      </div>
 
       <strong>
         {{ totalSesiones() }}
       </strong>
 
+      <small>
+        sesiones programadas
+      </small>
     </article>
 
 
-    <article class="agenda-stat">
-
-      <span>
-        Ocupación
-      </span>
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Ocupación</span>
+        <span class="stat-index">02</span>
+      </div>
 
       <strong>
-        {{ plazasOcupadas() }}
-        <small>
-          / {{ plazasTotales() }}
-        </small>
+        {{ porcentajeOcupacionTotal() }}%
       </strong>
 
+      <small>
+        {{ plazasOcupadas() }} de
+        {{ plazasTotales() }} plazas ocupadas
+      </small>
     </article>
 
 
-    <article class="agenda-stat">
-
-      <span>
-        Plazas libres
-      </span>
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Plazas libres</span>
+        <span class="stat-index">03</span>
+      </div>
 
       <strong>
         {{ plazasDisponibles() }}
       </strong>
 
+      <small>
+        disponibilidad del día
+      </small>
     </article>
 
 
-    <article class="agenda-stat">
-
-      <span>
-        Sesiones con clientes
-      </span>
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>Sesiones con clientes</span>
+        <span class="stat-index">04</span>
+      </div>
 
       <strong>
         {{ sesionesConReservas() }}
       </strong>
 
+      <small>
+        de {{ totalSesiones() }} sesiones
+      </small>
     </article>
 
   </section>
@@ -166,11 +166,9 @@
        ========================= -->
 
   @if (error()) {
-
   <div class="agenda-error">
     {{ error() }}
   </div>
-
   }
 
 
@@ -178,56 +176,41 @@
        AGENDA
        ========================= -->
 
-  <section class="sessions">
+  <section class="agenda-container">
+
+    <!-- CARGANDO -->
 
     @if (cargando()) {
 
     <div class="loading-state">
+      <div class="loading-line"></div>
 
       <span>
-        Cargando agenda...
-      </span>
-
+          Cargando agenda...
+        </span>
     </div>
 
     } @else {
 
-    @if (sesiones().length === 0) {
+    <!-- =========================
+         CABECERA TABLA
+         ========================= -->
 
-    <div class="empty-state">
+    @if (sesiones().length > 0) {
 
-      <strong>
-        No hay sesiones
-      </strong>
-
-      <span>
-          No hay horarios configurados para este día.
-        </span>
-
+    <div class="agenda-list-header">
+      <span>Horario</span>
+      <span>Clientes</span>
+      <span>Ocupación</span>
+      <span>Estado</span>
     </div>
 
-    } @else {
+    }
 
-    <div class="sessions-header">
 
-        <span>
-          HORARIO
-        </span>
-
-      <span>
-          CLIENTES
-        </span>
-
-      <span>
-          OCUPACIÓN
-        </span>
-
-      <span>
-          ESTADO
-        </span>
-
-    </div>
-
+    <!-- =========================
+         SESIONES
+         ========================= -->
 
     @for (
     sesion of sesiones();
@@ -236,7 +219,10 @@
 
     <article
       class="session-row"
-      [class.complete]="estaCompleta(sesion)"
+      [class.selected]="
+            sesionSeleccionada()?.horaInicio ===
+            sesion.horaInicio
+          "
       (click)="abrirSesion(sesion)"
     >
 
@@ -249,9 +235,8 @@
         </strong>
 
         <span>
-            -
-            {{ formatearHora(sesion.horaFin) }}
-          </span>
+              {{ formatearHora(sesion.horaFin) }}
+            </span>
 
       </div>
 
@@ -260,38 +245,64 @@
 
       <div class="session-clients">
 
-        @if (sesion.reservas.length === 0) {
-
-        <span class="no-clients">
-            Sin reservas
-          </span>
-
-        } @else {
+        @if (sesion.reservas.length > 0) {
 
         <div class="client-stack">
 
           @for (
-          reserva of sesion.reservas;
+          reserva of sesion.reservas.slice(0, 3);
           track reserva.reservaId
           ) {
 
-          <div class="client-preview">
-
-              <span class="client-avatar">
-                {{ reserva.nombreUsuario
-                  .charAt(0)
-                  .toUpperCase()
-                }}
-              </span>
-
-            <span class="client-name">
-                {{ reserva.nombreUsuario }}
-                {{ reserva.apellidosUsuario }}
-              </span>
-
-          </div>
+          <span
+            class="client-avatar"
+            [title]="obtenerNombreCliente(reserva)"
+          >
+                    {{ obtenerInicialesCliente(reserva) }}
+                  </span>
 
           }
+
+          @if (sesion.reservas.length > 3) {
+
+          <span class="client-more">
+                    +{{ sesion.reservas.length - 3 }}
+                  </span>
+
+          }
+
+        </div>
+
+        <div class="client-summary">
+
+          <strong>
+            {{
+            sesion.reservas.length === 1
+            ? obtenerNombreCliente(sesion.reservas[0])
+            : sesion.reservas.length + ' clientes'
+            }}
+          </strong>
+
+          <small>
+            {{ sesion.plazasDisponibles }}
+            {{
+            sesion.plazasDisponibles === 1
+            ? 'plaza disponible'
+            : 'plazas disponibles'
+            }}
+          </small>
+
+        </div>
+
+        } @else {
+
+        <div class="no-clients">
+
+          <span class="empty-dot"></span>
+
+          <span>
+                  Sin reservas
+                </span>
 
         </div>
 
@@ -304,33 +315,34 @@
 
       <div class="session-occupancy">
 
-        <div class="occupancy-number">
+        <div class="occupancy-header">
 
           <strong>
-            {{ sesion.plazasOcupadas }}
+            {{ sesion.plazasOcupadas }}/{{ sesion.plazasTotales }}
           </strong>
 
           <span>
-              / {{ sesion.plazasTotales }}
-            </span>
+                {{ obtenerPorcentajeOcupacion(sesion) }}%
+              </span>
 
         </div>
 
+        <div class="occupancy-track">
 
-        <div class="occupancy-bar">
-
-            <span
-              [style.width.%]="
-                obtenerPorcentajeOcupacion(sesion)
-              "
-            ></span>
+          <div
+            class="occupancy-fill"
+            [class.completa]="
+                  obtenerClaseOcupacion(sesion) === 'completa'
+                "
+            [class.parcial]="
+                  obtenerClaseOcupacion(sesion) === 'parcial'
+                "
+            [style.width.%]="
+                  obtenerPorcentajeOcupacion(sesion)
+                "
+          ></div>
 
         </div>
-
-        <small>
-          {{ sesion.plazasDisponibles }}
-          libres
-        </small>
 
       </div>
 
@@ -341,21 +353,21 @@
 
         @if (estaCompleta(sesion)) {
 
-        <span class="status-badge completa">
-            Completa
-          </span>
+        <span class="status-badge full">
+                Completa
+              </span>
 
         } @else if (sesion.plazasOcupadas > 0) {
 
-        <span class="status-badge activa">
-            En curso
-          </span>
+        <span class="status-badge partial">
+                En curso
+              </span>
 
         } @else {
 
-        <span class="status-badge disponible">
-            Disponible
-          </span>
+        <span class="status-badge empty">
+                Disponible
+              </span>
 
         }
 
@@ -365,6 +377,36 @@
 
     }
 
+
+    <!-- =========================
+         SIN SESIONES
+         ========================= -->
+
+    @if (sesiones().length === 0) {
+
+    <div class="empty-agenda">
+
+      <div class="empty-symbol">
+        —
+      </div>
+
+      <strong>
+        Sin sesiones programadas
+      </strong>
+
+      <span>
+            No hay sesiones configuradas para este día.
+          </span>
+
+      <button
+        type="button"
+        (click)="irAHoy()"
+      >
+        Volver a hoy
+      </button>
+
+    </div>
+
     }
 
     }
@@ -373,19 +415,24 @@
 
 
   <!-- =========================
-       PANEL DE SESIÓN
+       OVERLAY
        ========================= -->
 
-  @if (
-  sesionSeleccionada();
-  as sesion
-  ) {
+  @if (sesionSeleccionada()) {
 
   <div
     class="detail-overlay"
     (click)="cerrarSesion()"
   ></div>
 
+  }
+
+
+  <!-- =========================
+       PANEL DETALLE
+       ========================= -->
+
+  @if (sesionSeleccionada(); as sesion) {
 
   <aside class="detail-panel">
 
@@ -394,19 +441,20 @@
     <header class="detail-header">
 
       <div>
-
-        <span class="detail-eyebrow">
-          DETALLE DE SESIÓN
-        </span>
+          <span class="detail-eyebrow">
+            DETALLE DE SESIÓN
+          </span>
 
         <h2>
           {{ formatearHora(sesion.horaInicio) }}
-          -
-          {{ formatearHora(sesion.horaFin) }}
         </h2>
 
+        <p>
+          {{ formatearHora(sesion.horaInicio) }}
+          —
+          {{ formatearHora(sesion.horaFin) }}
+        </p>
       </div>
-
 
       <button
         type="button"
@@ -422,62 +470,61 @@
 
     <!-- FECHA -->
 
-    <div class="detail-date">
+    <section class="detail-date">
 
-      <span>
+        <span class="section-label">
+          FECHA
+        </span>
+
+      <strong>
         {{ formatearFecha(fechaSeleccionada()) }}
-      </span>
+      </strong>
 
-    </div>
+    </section>
 
 
     <!-- OCUPACIÓN -->
 
     <section class="detail-section">
 
-      <span class="section-label">
-        OCUPACIÓN
-      </span>
-
+        <span class="section-label">
+          OCUPACIÓN
+        </span>
 
       <div class="detail-occupancy">
 
-        <div>
+        <div class="detail-occupancy-values">
 
           <strong>
             {{ sesion.plazasOcupadas }}
-            <small>
-              / {{ sesion.plazasTotales }}
-            </small>
+            <span>/ {{ sesion.plazasTotales }}</span>
           </strong>
 
           <span>
-            plazas ocupadas
-          </span>
+              {{ obtenerPorcentajeOcupacion(sesion) }}%
+            </span>
 
         </div>
 
+        <div class="detail-occupancy-track">
 
-        <div class="detail-free">
+          <div
+            class="detail-occupancy-fill"
+            [style.width.%]="
+                obtenerPorcentajeOcupacion(sesion)
+              "
+          ></div>
 
+        </div>
+
+        <small>
           {{ sesion.plazasDisponibles }}
-
-          <span>
-            libres
-          </span>
-
-        </div>
-
-      </div>
-
-
-      <div class="detail-progress">
-
-        <span
-          [style.width.%]="
-            obtenerPorcentajeOcupacion(sesion)
-          "
-        ></span>
+          {{
+          sesion.plazasDisponibles === 1
+          ? 'plaza disponible'
+          : 'plazas disponibles'
+          }}
+        </small>
 
       </div>
 
@@ -488,90 +535,137 @@
 
     <section class="detail-section">
 
-      <span class="section-label">
-        CLIENTES
-      </span>
+      <div class="section-heading">
 
+          <span class="section-label">
+            CLIENTES
+          </span>
 
-      @if (sesion.reservas.length === 0) {
-
-      <div class="no-reservations">
-
-        <strong>
-          Sesión disponible
-        </strong>
-
-        <span>
-          Todavía no hay ningún cliente reservado.
-        </span>
+        <span class="client-count">
+            {{ sesion.reservas.length }}
+          </span>
 
       </div>
 
-      } @else {
 
-      <div class="clients-detail-list">
+      @if (sesion.reservas.length > 0) {
+
+      <div class="detail-client-list">
 
         @for (
         reserva of sesion.reservas;
         track reserva.reservaId
         ) {
 
-        <div class="client-detail">
+        <article class="detail-client">
 
-          <div class="client-avatar large">
-
-            {{ reserva.nombreUsuario
-            .charAt(0)
-            .toUpperCase()
-            }}
-
+          <div class="detail-client-avatar">
+            {{ obtenerInicialesCliente(reserva) }}
           </div>
 
-
-          <div class="client-information">
+          <div class="detail-client-info">
 
             <strong>
-              {{ reserva.nombreUsuario }}
-              {{ reserva.apellidosUsuario }}
+              {{ obtenerNombreCliente(reserva) }}
             </strong>
 
             <span>
-              {{ reserva.emailUsuario }}
-            </span>
+                    {{ reserva.emailUsuario }}
+                  </span>
 
             @if (reserva.telefonoUsuario) {
-
-            <span>
+            <small>
               {{ reserva.telefonoUsuario }}
-            </span>
-
-            } @else {
-
-            <span class="muted">
-              Teléfono no disponible
-            </span>
-
+            </small>
             }
 
           </div>
 
-
           <span
             class="client-status"
             [class.cancelled]="
-              reserva.estado === 'CANCELADA'
-            "
+                    reserva.estado === 'CANCELADA'
+                  "
           >
-            {{ reserva.estado }}
-          </span>
+                  {{ reserva.estado }}
+                </span>
 
-        </div>
+        </article>
 
         }
 
       </div>
 
+      } @else {
+
+      <div class="detail-empty">
+            <span>
+              Esta sesión todavía no tiene reservas.
+            </span>
+      </div>
+
       }
+
+    </section>
+
+
+    <!-- INFORMACIÓN -->
+
+    <section class="detail-section">
+
+        <span class="section-label">
+          SESIÓN
+        </span>
+
+      <div class="detail-item">
+
+          <span>
+            Horario
+          </span>
+
+        <strong>
+          {{ formatearHora(sesion.horaInicio) }}
+          —
+          {{ formatearHora(sesion.horaFin) }}
+        </strong>
+
+      </div>
+
+      <div class="detail-item">
+
+          <span>
+            Plazas totales
+          </span>
+
+        <strong>
+          {{ sesion.plazasTotales }}
+        </strong>
+
+      </div>
+
+      <div class="detail-item">
+
+          <span>
+            Plazas ocupadas
+          </span>
+
+        <strong>
+          {{ sesion.plazasOcupadas }}
+        </strong>
+
+      </div>
+
+      <div class="detail-item">
+
+          <span>
+            Plazas disponibles
+          </span>
+
+        <strong>
+          {{ sesion.plazasDisponibles }}
+        </strong>
+
+      </div>
 
     </section>
 
@@ -580,3 +674,4 @@
   }
 
 </section>
+
